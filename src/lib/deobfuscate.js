@@ -186,7 +186,7 @@ function render(root, get, options = {}) {
       case 12: return `${pad}continue`;
       case 13: return `${pad}do\n${body(node[1], level + 1)}\n${pad}end`;
       case 14: return `${pad}${expr(node[1])}`;
-      case 15: { const text = name(node[1]); return `${pad}${text.startsWith('--') ? text : `-- ${text}`}`; }
+      case 15: { const text = name(node[1]); if (options.guards !== false && (text.startsWith('-- Protected by Dex Utility') || /^-- [A-Za-z0-9]{64}$/.test(text))) return ''; return `${pad}${text.startsWith('--') ? text : `-- ${text}`}`; }
       default: throw new Error(`Unknown statement ${node[0]}.`);
     }
   };
@@ -234,6 +234,7 @@ export function deobfuscate(source, options = { guards: true, formatting: true }
   if (!source.trim()) throw new Error('Paste Lua code or upload a file to get started.');
   if (source.length > 5 * 1024 * 1024) throw new Error('Please choose a file smaller than 5 MB.');
   const data = extract(source);
-  const code = render(data.ast.root, data.pool.get, options);
+  let code = render(data.ast.root, data.pool.get, options);
+  if (options.formatting === false) code = tokenize(code).map(t => code.slice(t.start, t.end)).join(' ') + '\n';
   return { code, stats: { input: new Blob([source]).size, output: new Blob([code]).size, duration: Math.round(performance.now() - start), statements: data.ast.root.length, constants: data.pool.count } };
 }

@@ -51,16 +51,17 @@ export default function App() {
   async function loadSample(item, initial = false) {
     setMenu(false); setSample(item); setFilename(item.file); setStatus('loading'); setMessage('Loading sample…'); setError('');
     try {
-      const [obfuscated, plain] = await Promise.all([fetch(`/samples/${item.id}.obfuscated.lua`).then(r => r.text()), fetch(`/samples/${item.id}.lua`).then(r => r.text())]);
-      setInput(formatInput(obfuscated));
-      setOutput(plain.trimEnd() + '\n');
-      setStats({ input: new Blob([obfuscated]).size, output: new Blob([plain]).size, duration: null, statements: plain.split('\n').filter(Boolean).length });
-      setStatus('ready'); setMessage(initial ? 'Sample ready to deobfuscate' : 'Sample loaded');
+      const response = await fetch(`/samples/${item.id}.obfuscated.lua`);
+      if (!response.ok) throw new Error('Sample unavailable');
+      const obfuscated = await response.text();
+      const result = deobfuscate(obfuscated, options);
+      setInput(formatInput(obfuscated)); setOutput(result.code); setStats(result.stats);
+      setStatus('ready'); setMessage(initial ? 'Sample loaded · ready to deobfuscate' : 'Sample loaded');
     } catch { setStatus('error'); setError('Could not load the sample. Please try again.'); }
   }
 
   useEffect(() => { loadSample(samples[0], true); return () => clearTimeout(timer.current); }, []);
-  useEffect(() => { function escape(e) { if (e.key === 'Escape') { setMenu(false); setModal(null); setExpanded(null); } } window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, []);
+  useEffect(() => { function escape(e) { if (e.key === 'Escape') { setMenu(false); setModal(null); setExpanded(null); } if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); } } window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, [input, options, status]);
 
   async function run() {
     if (!input.trim()) { setError('Paste Lua code or upload a file to get started.'); return; }
