@@ -1,4 +1,4 @@
-# Dexlift
+# vcthings
 
 A local-first, static Dexfuscator 1.0.7 deobfuscator for Lua and Luau, with a Vite/React workspace ready for Vercel.
 
