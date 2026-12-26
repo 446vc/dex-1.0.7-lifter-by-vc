@@ -188,8 +188,8 @@ export default function App() {
 
     <main>
       <section className="hero" aria-labelledby="page-title">
-        <h1 id="page-title">Make Lua readable<span>.</span></h1>
-        <p>Paste a script or open a file to get started.</p>
+        <h1 id="page-title">dex deobfuscator</h1>
+        <p>Paste your script or open a file.</p>
       </section>
 
       <section className="workspace" aria-label="Deobfuscation workspace">
@@ -235,7 +235,7 @@ export default function App() {
             </div>
             <div className="output-body">
               <CodeEditor value={output} readOnly label="Deobfuscated Lua output"/>
-              {!output && <div className="empty-output" aria-hidden="true"><div className="empty-icon"><Braces size={24}/></div><p>Nothing here yet.</p><span>Your readable code will show up here.</span></div>}
+              {!output && <div className="empty-output" aria-hidden="true"><div className="empty-icon"><Braces size={24}/></div><p>No output yet.</p><span>Run deobfuscate to see your code.</span></div>}
             </div>
             <div className="pane-footer"><span><i className="file-dot"/> Lua</span><span><span>{lineCount(output)} {lineCount(output) === 1 ? 'line' : 'lines'}</span><span className="footer-divider">·</span><span>{output ? size(new Blob([output]).size) : '0 B'}</span><span className="encoding"><span className="footer-divider">·</span> UTF-8</span></span></div>
           </div>
@@ -255,15 +255,13 @@ export default function App() {
       </section>
     </main>
 
-    <footer>made by claude ai</footer>
-
     {modal && <div className="modal-backdrop" onClick={closeModal}>
       <section className="modal" ref={modalRef} role="dialog" aria-modal="true" aria-label={modal === 'samples' ? 'Sample library' : 'How it works'} onClick={event => event.stopPropagation()}>
         <button className="modal-close" aria-label="Close" onClick={closeModal}><X size={21} aria-hidden="true"/></button>
         {modal === 'samples' ? <>
           <div className="eyebrow"><Layers3 size={16} aria-hidden="true"/> SAMPLES</div>
-          <h2>Try it with a sample.</h2>
-          <p>Pick a script to see what comes out.</p>
+          <h2>Choose a sample.</h2>
+          <p>Load one to try the deobfuscator.</p>
           <div className="sample-cards">{samples.map(item => <button key={item.id} onClick={() => { loadSample(item); closeModal(); }}><FileCode2 size={24} aria-hidden="true"/><span><strong>{item.name}</strong><small>{item.description}</small></span><ArrowRight size={19} aria-hidden="true"/></button>)}</div>
         </> : <>
           <div className="eyebrow"><BookOpen size={16} aria-hidden="true"/> HELP</div>
