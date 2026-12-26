@@ -16,16 +16,16 @@ const colors = HighlightStyle.define([
   { tag: tags.variableName, color: '#d8d8d8' },
 ]);
 const theme = EditorView.theme({
-  '&': { backgroundColor: '#0e0e0e', color: '#d8d8d8', height: '100%', fontSize: '12px' },
-  '.cm-scroller': { fontFamily: '"JetBrains Mono", monospace', lineHeight: '1.8', overflow: 'auto' },
+  '&': { backgroundColor: '#101010', color: '#dedede', height: '100%', fontSize: '13px' },
+  '.cm-scroller': { fontFamily: '"JetBrains Mono", monospace', lineHeight: '1.75', overflow: 'auto' },
   '.cm-content': { padding: '17px 0 22px', caretColor: '#ffffff' },
   '.cm-line': { padding: '0 19px 0 11px' },
-  '.cm-gutters': { backgroundColor: '#0e0e0e', color: '#575757', border: 'none', padding: '17px 0 22px', minWidth: '45px' },
+  '.cm-gutters': { backgroundColor: '#101010', color: '#747474', border: 'none', padding: '17px 0 22px', minWidth: '46px' },
   '.cm-lineNumbers .cm-gutterElement': { padding: '0 10px 0 12px', minWidth: '30px' },
-  '.cm-activeLine': { backgroundColor: '#171717' },
-  '.cm-activeLineGutter': { backgroundColor: '#0e0e0e', color: '#aaa' },
+  '.cm-activeLine': { backgroundColor: '#1b1b1b' },
+  '.cm-activeLineGutter': { backgroundColor: '#101010', color: '#b0b0b0' },
   '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: '#3b3b3b !important' },
-  '.cm-placeholder': { color: '#737373', fontStyle: 'normal' },
+  '.cm-placeholder': { color: '#858585', fontStyle: 'normal' },
   '&.cm-focused': { outline: 'none' },
   '.cm-cursor': { borderLeftColor: '#ffffff' },
   '.cm-tooltip': { backgroundColor: '#191919', color: '#e5e5e5', border: '1px solid #343434' },
@@ -35,6 +35,7 @@ export default function CodeEditor({ value, onChange, readOnly = false, label, p
   const host = useRef(null);
   const view = useRef(null);
   const callback = useRef(onChange);
+  const syncing = useRef(false);
   callback.current = onChange;
   useEffect(() => {
     const state = EditorState.create({ doc: value, extensions: [
@@ -42,14 +43,18 @@ export default function CodeEditor({ value, onChange, readOnly = false, label, p
       StreamLanguage.define(lua), syntaxHighlighting(colors), theme, EditorView.lineWrapping, placeholder(placeholderText),
       EditorState.readOnly.of(readOnly), EditorView.editable.of(!readOnly),
       EditorView.contentAttributes.of({ 'aria-label': label, spellcheck: 'false' }),
-      EditorView.updateListener.of(update => { if (update.docChanged) callback.current?.(update.state.doc.toString()); }),
+      EditorView.updateListener.of(update => { if (update.docChanged && !syncing.current) callback.current?.(update.state.doc.toString()); }),
     ] });
     view.current = new EditorView({ state, parent: host.current });
     return () => { view.current?.destroy(); view.current = null; };
   }, []);
   useEffect(() => {
     const current = view.current;
-    if (current && current.state.doc.toString() !== value) current.dispatch({ changes: { from: 0, to: current.state.doc.length, insert: value } });
+    if (current && current.state.doc.toString() !== value) {
+      syncing.current = true;
+      current.dispatch({ changes: { from: 0, to: current.state.doc.length, insert: value } });
+      syncing.current = false;
+    }
   }, [value]);
   return <div className="editor-host" ref={host} />;
 }
