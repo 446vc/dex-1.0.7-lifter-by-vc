@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Braces, Check, ChevronDown, CircleAlert, Code2, Copy, CornerDownLeft, Download, FileCheck2, FileCode2, Github, Layers3, LoaderCircle, LockKeyhole, Maximize2, Minimize2, Play, RotateCcw, Upload, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Braces, Check, ChevronDown, CircleAlert, CircleHelp, Code2, Copy, CornerDownLeft, Download, FileCheck2, FileCode2, Gamepad2, Github, House, Layers3, LayoutGrid, LoaderCircle, LockKeyhole, Maximize2, Minimize2, Play, RotateCcw, Search, Upload, X } from 'lucide-react';
 import CodeEditor from './CodeEditor.jsx';
 import { deobfuscate } from './lib/deobfuscate.js';
 
 const samples = [
-  { id: 'small', name: 'Hello world', description: 'One line', file: 'small.obfuscated.lua' },
-  { id: 'medium', name: 'Medium script', description: 'Functions and tables', file: 'medium.obfuscated.lua' },
-  { id: 'gui', name: 'GUI example', description: 'Roblox interface', file: 'gui.obfuscated.lua' },
+  { id: 'small', name: 'Hello world', description: 'One line', detail: 'A simple print statement. A good place to start.', category: 'Basics', icon: Braces, file: 'small.obfuscated.lua' },
+  { id: 'medium', name: 'Medium script', description: 'Functions and tables', detail: 'Players, tables, sorting and loops.', category: 'Scripts', icon: FileCode2, file: 'medium.obfuscated.lua' },
+  { id: 'gui', name: 'GUI example', description: 'Roblox interface', detail: 'A GUI with a click handler and a spawned task.', category: 'Roblox', icon: Gamepad2, file: 'gui.obfuscated.lua' },
+];
+
+const categories = [
+  { name: 'All', icon: LayoutGrid },
+  { name: 'Basics', icon: Braces },
+  { name: 'Scripts', icon: FileCode2 },
+  { name: 'Roblox', icon: Gamepad2 },
 ];
 
 function formatInput(source) {
@@ -26,11 +33,75 @@ function formatInput(source) {
   return out.join('').replace(/\n{3,}/g, '\n\n');
 }
 
-function Logo() {
-  return <span className="brand">vc<span className="brand-light">things</span></span>;
+function Logo({ className = '' }) {
+  return <img className={`logo-mark ${className}`} src="/icon.jpg" alt="" width="112" height="112" aria-hidden="true"/>;
+}
+
+function Stars() {
+  const canvas = useRef(null);
+
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element) return;
+    const context = element.getContext('2d');
+    if (!context) return;
+    let seed = 7127;
+    const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    function draw() {
+      const width = window.innerWidth, height = window.innerHeight;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      element.width = width * scale; element.height = height * scale;
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.clearRect(0, 0, width, height);
+      seed = 7127;
+      const count = Math.min(210, Math.max(65, Math.round(width * height / 6500)));
+      for (let i = 0; i < count; i++) {
+        const x = random() * width, y = random() * height;
+        const radius = random() * .8 + .3, opacity = random() * .48 + .15;
+        context.beginPath(); context.arc(x, y, radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(255, 255, 255, ${opacity})`; context.fill();
+      }
+    }
+    draw(); window.addEventListener('resize', draw);
+    return () => window.removeEventListener('resize', draw);
+  }, []);
+
+  return <canvas ref={canvas} className="star-field" aria-hidden="true"/>;
+}
+
+function pageFromLocation() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/deobfuscator' || path === '/workspace') return 'workspace';
+  if (path === '/samples') return 'samples';
+  return 'home';
+}
+
+function SamplesPage({ onOpen }) {
+  const [category, setCategory] = useState('All');
+  const [search, setSearch] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchRef = useRef(null);
+  const filtered = samples.filter(item => (category === 'All' || item.category === category) && `${item.name} ${item.description} ${item.detail}`.toLowerCase().includes(search.toLowerCase().trim()));
+
+  useEffect(() => { if (searchOpen) searchRef.current?.focus(); }, [searchOpen]);
+
+  return <section className="samples-page" aria-labelledby="samples-title">
+    <div className="page-heading"><h1 id="samples-title">Samples</h1><p>Try a script, then open it in the deobfuscator.</p></div>
+    <div className="sample-controls">
+      <div className="category-tabs" aria-label="Sample categories">
+        {categories.map(({ name, icon: Icon }) => <button key={name} className={category === name ? 'category-tab active' : 'category-tab'} aria-pressed={category === name} onClick={() => setCategory(name)}><Icon size={15} aria-hidden="true"/><span>{name}</span><small>{name === 'All' ? samples.length : samples.filter(item => item.category === name).length}</small></button>)}
+      </div>
+      <div className={searchOpen ? 'sample-search open' : 'sample-search'}>
+        {searchOpen ? <><Search size={17} aria-hidden="true"/><input ref={searchRef} aria-label="Search samples" placeholder="Search samples" value={search} onChange={event => setSearch(event.target.value)} onKeyDown={event => { if (event.key === 'Escape') { setSearch(''); setSearchOpen(false); } }}/><button aria-label="Close search" title="Close search" onClick={() => { setSearch(''); setSearchOpen(false); }}><X size={16} aria-hidden="true"/></button></> : <button className="search-toggle" aria-label="Search samples" title="Search samples" onClick={() => setSearchOpen(true)}><Search size={18} aria-hidden="true"/></button>}
+      </div>
+    </div>
+    <p className="sample-count">Showing <strong>{filtered.length}</strong> {filtered.length === 1 ? 'sample' : 'samples'}{category !== 'All' && <> in <strong>{category}</strong></>}</p>
+    {filtered.length ? <div className="sample-grid">{filtered.map(item => { const Icon = item.icon; return <button key={item.id} className="sample-card" onClick={() => onOpen(item)} aria-label={`Open ${item.name} sample`}><div className="sample-card-top"><span className="sample-card-icon"><Icon size={22} aria-hidden="true"/></span><ArrowRight size={19} aria-hidden="true"/></div><h2>{item.name}</h2><p>{item.detail}</p><div className="sample-card-footer"><span>{item.category}</span><small>{item.description}</small></div></button>; })}</div> : <div className="sample-empty"><Search size={24} aria-hidden="true"/><p>No samples found.</p><button className="button button-upload" onClick={() => { setCategory('All'); setSearch(''); }}>Clear filters</button></div>}
+  </section>;
 }
 
 export default function App() {
+  const [page, setPage] = useState(pageFromLocation);
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [sample, setSample] = useState(null);
@@ -50,6 +121,21 @@ export default function App() {
   const operation = useRef(0);
   const modalRef = useRef(null);
   const previousFocus = useRef(null);
+
+  function navigate(path) {
+    if (window.location.pathname !== path) window.history.pushState({}, '', path);
+    setPage(pageFromLocation()); setMenu(false); setModal(null); window.scrollTo(0, 0);
+  }
+
+  function follow(event, path) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); navigate(path);
+  }
+
+  function openSample(item) {
+    navigate('/deobfuscator');
+    loadSample(item);
+  }
 
   function closeModal() {
     setModal(null);
@@ -81,6 +167,11 @@ export default function App() {
 
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
+    function pop() { setPage(pageFromLocation()); setMenu(false); setModal(null); }
+    window.addEventListener('popstate', pop);
+    return () => window.removeEventListener('popstate', pop);
+  }, []);
+  useEffect(() => {
     if (!modal) return;
     const dialog = modalRef.current;
     dialog?.querySelector('button')?.focus();
@@ -97,11 +188,11 @@ export default function App() {
   useEffect(() => {
     function keyboard(event) {
       if (event.key === 'Escape') { setMenu(false); if (modal) closeModal(); setExpanded(null); }
-      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !modal) { event.preventDefault(); run(); }
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && page === 'workspace' && !modal) { event.preventDefault(); run(); }
     }
     window.addEventListener('keydown', keyboard);
     return () => window.removeEventListener('keydown', keyboard);
-  }, [input, options, status, modal]);
+  }, [input, options, status, modal, page]);
 
   async function run() {
     if (status === 'working' || status === 'loading') return;
@@ -175,18 +266,29 @@ export default function App() {
   const lineCount = value => value.trim() ? value.trimEnd().split('\n').length : 0;
   const cleanFilename = filename ? filename.replace(/\.obfuscated(?=\.|$)/i, '').replace(/\.(lua|luau|txt)$/i, '') + '.clean.lua' : 'clean.lua';
   return <div className="app-shell">
+    <Stars/>
     <header className="site-header">
-      <div className="header-inner">
-        <a className="logo-link" href="#" onClick={event => { event.preventDefault(); closeModal(); }} aria-label="vcthings home"><Logo /></a>
-        <nav className="header-actions" aria-label="Main navigation">
-          <button className={modal === 'samples' ? 'header-action active' : 'header-action'} title="Samples" aria-label="Samples" onClick={event => openModal('samples', event)}><Layers3 aria-hidden="true"/><span>Samples</span></button>
-          <button className={modal === 'how' ? 'header-action active' : 'header-action'} title="How it works" aria-label="How it works" onClick={event => openModal('how', event)}><BookOpen aria-hidden="true"/><span>Help</span></button>
-          <a className="header-action header-github" href="https://github.com/446vc/dex-1.0.7-lifter-by-vc" target="_blank" rel="noreferrer" title="GitHub" aria-label="GitHub"><Github aria-hidden="true"/></a>
-        </nav>
-      </div>
+      <nav className="header-inner" aria-label="Main navigation">
+        <a className="logo-link" href="/" onClick={event => follow(event, '/')} aria-label="vcthings home"><Logo/></a>
+        <span className="nav-divider"/>
+        <div className="header-actions">
+          <a className={page === 'home' ? 'header-action nav-home active' : 'header-action nav-home'} href="/" onClick={event => follow(event, '/')} aria-current={page === 'home' ? 'page' : undefined} aria-label="Home"><House aria-hidden="true"/><span>Home</span></a>
+          <a className={page === 'workspace' ? 'header-action nav-tool active' : 'header-action nav-tool'} href="/deobfuscator" onClick={event => follow(event, '/deobfuscator')} aria-current={page === 'workspace' ? 'page' : undefined} aria-label="Deobfuscator"><Code2 aria-hidden="true"/><span className="nav-long">Deobfuscator</span><span className="nav-short">Tool</span></a>
+          <a className={page === 'samples' ? 'header-action nav-samples active' : 'header-action nav-samples'} href="/samples" onClick={event => follow(event, '/samples')} aria-current={page === 'samples' ? 'page' : undefined} aria-label="Samples"><Layers3 aria-hidden="true"/><span>Samples</span></a>
+        </div>
+        <div className="nav-right">
+          <button className={modal === 'how' ? 'header-action nav-icon active' : 'header-action nav-icon'} title="How it works" aria-label="How it works" onClick={event => openModal('how', event)}><CircleHelp aria-hidden="true"/></button>
+          <a className="header-action nav-icon" href="https://github.com/446vc/dex-1.0.7-lifter-by-vc" target="_blank" rel="noreferrer" title="GitHub" aria-label="GitHub"><Github aria-hidden="true"/></a>
+        </div>
+      </nav>
     </header>
 
-    <main>
+    <main className={page === 'home' ? 'landing-main' : 'content-main'}>
+      {page === 'home' && <section className="landing" aria-labelledby="home-title"><div className="landing-content"><Logo className="hero-logo"/><h1 id="home-title">vcthings</h1><p>A simple dex deobfuscator for Lua and Luau.</p><div className="landing-actions"><a className="landing-button primary" href="/deobfuscator" onClick={event => follow(event, '/deobfuscator')}><Code2 size={18} aria-hidden="true"/>Open deobfuscator</a><a className="landing-button secondary" href="/samples" onClick={event => follow(event, '/samples')}><Layers3 size={18} aria-hidden="true"/>View samples</a></div></div></section>}
+
+      {page === 'samples' && <SamplesPage onOpen={openSample}/>}
+
+      {page === 'workspace' && <>
       <section className="hero" aria-labelledby="page-title">
         <h1 id="page-title">dex deobfuscator</h1>
         <p>Paste your script or open a file.</p>
@@ -253,6 +355,7 @@ export default function App() {
           <div className="status-note"><LockKeyhole size={13} aria-hidden="true"/><span>Runs in your browser</span></div>
         </div>
       </section>
+      </>}
     </main>
 
     {modal && <div className="modal-backdrop" onClick={closeModal}>
