@@ -1,6 +1,6 @@
-# vcthings
+# tungvctung
 
-A local-first dex deobfuscator for Lua and Luau scripts protected with Dexfuscator 1.0.7, with a Vite/React workspace ready for Vercel.
+**tung tung deobf** is a local-first deobfuscator for Lua and Luau scripts protected with Dexfuscator 1.0.7, with a Vite/React workspace ready for Vercel.
 
 ## Run
 

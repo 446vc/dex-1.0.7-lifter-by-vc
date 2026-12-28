@@ -7,28 +7,28 @@ import { lua } from '@codemirror/legacy-modes/mode/lua';
 import { tags } from '@lezer/highlight';
 
 const colors = HighlightStyle.define([
-  { tag: tags.keyword, color: '#f1f1f1' },
-  { tag: [tags.string, tags.special(tags.string)], color: '#bcbcbc' },
-  { tag: [tags.comment, tags.lineComment, tags.blockComment], color: '#737373' },
-  { tag: [tags.number, tags.bool, tags.null], color: '#d0d0d0' },
-  { tag: [tags.function(tags.variableName), tags.function(tags.propertyName)], color: '#ededed' },
-  { tag: [tags.operator, tags.punctuation], color: '#8b8b8b' },
-  { tag: tags.variableName, color: '#d8d8d8' },
+  { tag: tags.keyword, color: '#ffffff' },
+  { tag: [tags.string, tags.special(tags.string)], color: '#f282ff' },
+  { tag: [tags.comment, tags.lineComment, tags.blockComment], color: '#a98bbb' },
+  { tag: [tags.number, tags.bool, tags.null], color: '#e4a8ff' },
+  { tag: [tags.function(tags.variableName), tags.function(tags.propertyName)], color: '#ffffff' },
+  { tag: [tags.operator, tags.punctuation], color: '#caa8dc' },
+  { tag: tags.variableName, color: '#f4e7fa' },
 ]);
 const theme = EditorView.theme({
-  '&': { backgroundColor: '#101010', color: '#dedede', height: '100%', fontSize: '13px' },
+  '&': { backgroundColor: '#110a19', color: '#f4e7fa', height: '100%', fontSize: '13px' },
   '.cm-scroller': { fontFamily: '"JetBrains Mono", monospace', lineHeight: '1.75', overflow: 'auto' },
   '.cm-content': { padding: '17px 0 22px', caretColor: '#ffffff' },
   '.cm-line': { padding: '0 19px 0 11px' },
-  '.cm-gutters': { backgroundColor: '#101010', color: '#747474', border: 'none', padding: '17px 0 22px', minWidth: '46px' },
+  '.cm-gutters': { backgroundColor: '#110a19', color: '#a98bbb', border: 'none', padding: '17px 0 22px', minWidth: '46px' },
   '.cm-lineNumbers .cm-gutterElement': { padding: '0 10px 0 12px', minWidth: '30px' },
-  '.cm-activeLine': { backgroundColor: '#1b1b1b' },
-  '.cm-activeLineGutter': { backgroundColor: '#101010', color: '#b0b0b0' },
-  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: '#3b3b3b !important' },
-  '.cm-placeholder': { color: '#858585', fontStyle: 'normal' },
+  '.cm-activeLine': { backgroundColor: '#231132' },
+  '.cm-activeLineGutter': { backgroundColor: '#110a19', color: '#f282ff' },
+  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: '#562074 !important' },
+  '.cm-placeholder': { color: '#a98bbb', fontStyle: 'normal' },
   '&.cm-focused': { outline: 'none' },
   '.cm-cursor': { borderLeftColor: '#ffffff' },
-  '.cm-tooltip': { backgroundColor: '#191919', color: '#e5e5e5', border: '1px solid #343434' },
+  '.cm-tooltip': { backgroundColor: '#1e112c', color: '#f4e7fa', border: '1px solid #65347e' },
 }, { dark: true });
 
 export default function CodeEditor({ value, onChange, readOnly = false, label, placeholderText = '' }) {

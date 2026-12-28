@@ -33,8 +33,8 @@ function formatInput(source) {
   return out.join('').replace(/\n{3,}/g, '\n\n');
 }
 
-function Logo({ className = '' }) {
-  return <img className={`logo-mark ${className}`} src="/icon.jpg" alt="" width="112" height="112" aria-hidden="true"/>;
+function Logo({ className = '', alt = '' }) {
+  return <img className={`logo-mark ${className}`} src="/icon.jpg?v=2" alt={alt} width="112" height="112" aria-hidden={alt ? undefined : 'true'}/>;
 }
 
 function Stars() {
@@ -58,8 +58,9 @@ function Stars() {
       for (let i = 0; i < count; i++) {
         const x = random() * width, y = random() * height;
         const radius = random() * .8 + .3, opacity = random() * .48 + .15;
+        const color = random() > .72 ? '214, 66, 245' : '255, 255, 255';
         context.beginPath(); context.arc(x, y, radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(255, 255, 255, ${opacity})`; context.fill();
+        context.fillStyle = `rgba(${color}, ${opacity})`; context.fill();
       }
     }
     draw(); window.addEventListener('resize', draw);
@@ -269,7 +270,7 @@ export default function App() {
     <Stars/>
     <header className="site-header">
       <nav className="header-inner" aria-label="Main navigation">
-        <a className="logo-link" href="/" onClick={event => follow(event, '/')} aria-label="vcthings home"><Logo/></a>
+        <a className="logo-link" href="/" onClick={event => follow(event, '/')} aria-label="tungvctung home"><Logo/></a>
         <span className="nav-divider"/>
         <div className="header-actions">
           <a className={page === 'home' ? 'header-action nav-home active' : 'header-action nav-home'} href="/" onClick={event => follow(event, '/')} aria-current={page === 'home' ? 'page' : undefined} aria-label="Home"><House aria-hidden="true"/><span>Home</span></a>
@@ -284,13 +285,13 @@ export default function App() {
     </header>
 
     <main className={page === 'home' ? 'landing-main' : 'content-main'}>
-      {page === 'home' && <section className="landing" aria-labelledby="home-title"><div className="landing-content"><Logo className="hero-logo"/><h1 id="home-title">vcthings</h1><p>A simple dex deobfuscator for Lua and Luau.</p><div className="landing-actions"><a className="landing-button primary" href="/deobfuscator" onClick={event => follow(event, '/deobfuscator')}><Code2 size={18} aria-hidden="true"/>Open deobfuscator</a><a className="landing-button secondary" href="/samples" onClick={event => follow(event, '/samples')}><Layers3 size={18} aria-hidden="true"/>View samples</a></div></div></section>}
+      {page === 'home' && <section className="landing" aria-labelledby="home-title"><div className="landing-content"><Logo className="hero-logo" alt="tungvctung logo"/><h1 id="home-title">tungvctung</h1><p>tung tung deobf for Lua and Luau.</p><div className="landing-actions"><a className="landing-button primary" href="/deobfuscator" onClick={event => follow(event, '/deobfuscator')}><Code2 size={18} aria-hidden="true"/>Open deobfuscator</a><a className="landing-button secondary" href="/samples" onClick={event => follow(event, '/samples')}><Layers3 size={18} aria-hidden="true"/>View samples</a></div></div></section>}
 
       {page === 'samples' && <SamplesPage onOpen={openSample}/>}
 
       {page === 'workspace' && <>
       <section className="hero" aria-labelledby="page-title">
-        <h1 id="page-title">dex deobfuscator</h1>
+        <h1 id="page-title">tung tung deobf</h1>
         <p>Paste your script or open a file.</p>
       </section>
 
@@ -369,7 +370,7 @@ export default function App() {
         </> : <>
           <div className="eyebrow"><BookOpen size={16} aria-hidden="true"/> HELP</div>
           <h2>How it works.</h2>
-          <p>vcthings reads Dexfuscator 1.0.7 scripts without running them.</p>
+          <p>tung tung deobf reads Dexfuscator 1.0.7 scripts without running them.</p>
           <ol><li><span>01</span><div><strong>Paste or open a script</strong><p>Use Lua or Luau text, or choose a sample.</p></div></li><li><span>02</span><div><strong>Click Deobfuscate</strong><p>The tool decodes the script and rebuilds readable Lua.</p></div></li><li><span>03</span><div><strong>Take the output with you</strong><p>Copy it or download it as a .lua file.</p></div></li></ol>
           <button className="button button-upload" onClick={closeModal}>Back to workspace <ArrowRight size={16} aria-hidden="true"/></button>
         </>}
