@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Braces, Check, ChevronDown, CircleAlert, CircleHelp, Code2, Copy, CornerDownLeft, Download, FileCheck2, FileCode2, Gamepad2, Github, House, Layers3, LayoutGrid, LoaderCircle, LockKeyhole, Maximize2, Minimize2, Play, RotateCcw, Search, Upload, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Braces, Check, ChevronDown, CircleAlert, CircleHelp, Code2, Copy, CornerDownLeft, Download, EyeOff, FileCheck2, FileCode2, Gamepad2, Github, House, Layers3, LayoutGrid, Link2, LoaderCircle, LockKeyhole, Maximize2, Minimize2, Play, RotateCcw, Search, Server, Trash2, Upload, X } from 'lucide-react';
 import CodeEditor from './CodeEditor.jsx';
 import { deobfuscate } from './lib/deobfuscate.js';
 
@@ -165,6 +165,7 @@ function PaintSplash() {
 
 function pageFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/obfuscator' || path === '/obfuscate') return 'obfuscate';
   if (path === '/deobfuscator' || path === '/workspace') return 'workspace';
   if (path === '/samples') return 'samples';
   return 'home';
@@ -192,6 +193,224 @@ function SamplesPage({ onOpen }) {
     <p className="sample-count">Showing <strong>{filtered.length}</strong> {filtered.length === 1 ? 'sample' : 'samples'}{category !== 'All' && <> in <strong>{category}</strong></>}</p>
     {filtered.length ? <div className="sample-grid">{filtered.map(item => { const Icon = item.icon; return <button key={item.id} className="sample-card" onClick={() => onOpen(item)} aria-label={`Open ${item.name} sample`}><div className="sample-card-top"><span className="sample-card-icon"><Icon size={22} aria-hidden="true"/></span><ArrowRight size={19} aria-hidden="true"/></div><h2>{item.name}</h2><p>{item.detail}</p><div className="sample-card-footer"><span>{item.category}</span><small>{item.description}</small></div></button>; })}</div> : <div className="sample-empty"><Search size={24} aria-hidden="true"/><p>No samples found.</p><button className="button button-upload" onClick={() => { setCategory('All'); setSearch(''); }}>Clear filters</button></div>}
   </section>;
+}
+
+function ObfuscatorPage() {
+  const [input, setInput] = useState('');
+  const [output, setOutput] = useState('');
+  const [filename, setFilename] = useState('');
+  const [status, setStatus] = useState('ready');
+  const [message, setMessage] = useState('Ready when you are.');
+  const [error, setError] = useState('');
+  const [stats, setStats] = useState(null);
+  const [result, setResult] = useState(null);
+  const [options, setOptions] = useState({ strings: true, numbers: true, rename: true, host: true, oneTime: true, expire: '0' });
+  const [copiedOut, setCopiedOut] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const fileInput = useRef(null);
+  const operation = useRef(0);
+
+  useEffect(() => {
+    function keyboard(event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); runObfuscate(); }
+    }
+    window.addEventListener('keydown', keyboard);
+    return () => window.removeEventListener('keydown', keyboard);
+  }, [input, options, status]);
+
+  const size = bytes => bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
+  const lineCount = value => value.trim() ? value.trimEnd().split('\n').length : 0;
+  const outFilename = filename ? filename.replace(/\.(lua|luau|txt)$/i, '') + '.obfuscated.lua' : 'obfuscated.lua';
+  const snippet = result ? `loadstring(game:HttpGet("${window.location.origin}${result.path}"))()` : '';
+
+  function toggle(key) {
+    setOptions(prev => ({ ...prev, [key]: !prev[key] }));
+    setResult(null);
+  }
+
+  async function runObfuscate() {
+    if (status === 'working') return;
+    if (!input.trim()) { setStatus('error'); setError('Paste a script or open a file first.'); return; }
+    const current = ++operation.current;
+    setStatus('working'); setError(''); setResult(null); setCopiedOut(false); setCopiedLink(false);
+    setMessage(options.host ? 'Obfuscating on the server…' : 'Obfuscating…');
+    try {
+      const { obfuscateLua } = await import('./lib/obfuscate.js');
+      const engineOptions = { encryptStrings: options.strings, encodeNumbers: options.numbers, renameLocals: options.rename };
+      const localResult = obfuscateLua(input, engineOptions);
+      if (current !== operation.current) return;
+      setOutput(localResult.code); setStats(localResult.stats);
+      if (options.host) {
+        const response = await fetch('/api/obfuscate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code: input,
+            options: { ...engineOptions, oneTime: options.oneTime, expireHours: Number(options.expire) || 0 },
+          }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (current !== operation.current) return;
+        if (!response.ok) throw new Error(data.error || 'Server hosting failed.');
+        if (data.code) setOutput(data.code);
+        if (data.stats) setStats(data.stats);
+        setResult(data);
+        setStatus('done');
+        setMessage(data.oneTime ? 'Done. Your one-time loadstring is ready below.' : 'Done. Your loadstring is ready below.');
+      } else {
+        setStatus('done'); setMessage('Done.');
+      }
+    } catch (hostError) {
+      if (current !== operation.current) return;
+      if (output || options.host) {
+        setStatus('error');
+        setError(`Obfuscated, but hosting failed - ${hostError.message} Download the output instead.`);
+      } else {
+        setStatus('error'); setError(hostError.message);
+      }
+    }
+  }
+
+  async function copyText(text, setCopied) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch { setError('Couldn’t copy automatically. Select the code and copy it manually.'); }
+  }
+
+  function downloadOutput() {
+    if (!output) return;
+    const url = URL.createObjectURL(new Blob([output], { type: 'text/plain' }));
+    const link = document.createElement('a');
+    link.href = url; link.download = outFilename; link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function deleteLink() {
+    if (!result) return;
+    if (!window.confirm('Delete this loadstring for good?')) return;
+    try {
+      const response = await fetch(`/api/obfuscate?id=${encodeURIComponent(result.id)}`, {
+        method: 'DELETE',
+        headers: { 'X-Tung-Secret': result.manageSecret },
+      });
+      if (!response.ok) throw new Error('Delete failed.');
+      setResult(null); setStatus('ready'); setMessage('Loadstring deleted.');
+    } catch { setError('Couldn’t delete that loadstring. It may already be gone.'); }
+  }
+
+  async function upload(file) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { setError('That file is too large. Choose one under 5 MB.'); return; }
+    try {
+      const contents = await file.text();
+      setInput(contents); setFilename(file.name); setOutput(''); setStats(null); setResult(null);
+      setStatus('ready'); setMessage('File opened.'); setError('');
+    } catch { setError('Couldn’t open that file. Try another one.'); }
+  }
+
+  function editInput(value) {
+    setInput(value); setError('');
+    if (output) { setOutput(''); setStats(null); }
+    if (result) setResult(null);
+    if (status !== 'ready') { setStatus('ready'); setMessage('Ready when you are.'); }
+  }
+
+  function clearInput() {
+    ++operation.current;
+    setInput(''); setOutput(''); setStats(null); setFilename(''); setResult(null);
+    setStatus('ready'); setMessage('Ready when you are.'); setError('');
+  }
+
+  const optionRow = [
+    ['strings', 'Encrypt strings'],
+    ['numbers', 'Encode numbers'],
+    ['rename', 'Rename locals'],
+    ['host', 'Host loadstring'],
+    ['oneTime', 'One-time link'],
+  ];
+
+  return <>
+    <section className="hero" aria-labelledby="obfuscator-title">
+      <h1 id="obfuscator-title">tung tung obfuscator</h1>
+      <p>Paste your script, obfuscate it, and run it with a hosted loadstring.</p>
+    </section>
+
+    <section className="workspace" aria-label="Obfuscation workspace">
+      <div className="workspace-toolbar">
+        <div className="workspace-title"><EyeOff size={19} aria-hidden="true"/><span>Workspace</span><span className="toolbar-separator"/><span className="workspace-subtitle">tungvctung server</span></div>
+        <div className="workspace-actions">
+          <button className="button button-upload" onClick={() => fileInput.current?.click()}><Upload size={16} aria-hidden="true"/> Open file</button>
+          <input ref={fileInput} type="file" accept=".lua,.luau,.txt" hidden onChange={event => { upload(event.target.files?.[0]); event.target.value = ''; }}/>
+        </div>
+      </div>
+
+      <div className="editor-grid">
+        <div className={`editor-pane input-pane${dragging ? ' dragging' : ''}`}
+          onDragOver={event => { if (event.dataTransfer.types.includes('Files')) { event.preventDefault(); setDragging(true); } }}
+          onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}
+          onDrop={event => { event.preventDefault(); setDragging(false); upload(event.dataTransfer.files?.[0]); }}>
+          <div className="pane-header">
+            <div className="pane-heading"><FileCode2 size={18} aria-hidden="true"/><div><span className="pane-label">Input</span><span className="pane-file" title={filename || 'Lua / Luau'}>{filename || 'Lua / Luau'}</span></div></div>
+            <div className="pane-tools">
+              <button title="Clear input" aria-label="Clear input" onClick={clearInput}><RotateCcw size={17} aria-hidden="true"/></button>
+            </div>
+          </div>
+          <CodeEditor value={input} onChange={editInput} label="Lua input to obfuscate" placeholderText="Paste your Lua or Luau code here…"/>
+          {dragging && <div className="drop-overlay"><Upload size={26} aria-hidden="true"/><span>Drop your file here.</span></div>}
+          <div className="pane-footer"><span><i className="file-dot"/> Lua</span><span><span>{lineCount(input)} {lineCount(input) === 1 ? 'line' : 'lines'}</span><span className="footer-divider">·</span><span>{input ? size(new Blob([input]).size) : '0 B'}</span><span className="encoding"><span className="footer-divider">·</span> UTF-8</span></span></div>
+        </div>
+        <div className={`editor-pane output-pane${output ? '' : ' is-empty'}`}>
+          <div className="pane-header">
+            <div className="pane-heading"><FileCheck2 size={18} aria-hidden="true"/><div><span className="pane-label">Output</span><span className="pane-file" title={output ? outFilename : 'Obfuscated Lua'}>{output ? outFilename : 'Obfuscated Lua'}</span></div></div>
+            <div className="pane-tools">
+              <button title={copiedOut ? 'Copied!' : 'Copy output'} aria-label="Copy output" onClick={() => copyText(output, setCopiedOut)} disabled={!output}>{copiedOut ? <Check size={17} aria-hidden="true"/> : <Copy size={17} aria-hidden="true"/>}</button>
+              <button title="Download output" aria-label="Download output" onClick={downloadOutput} disabled={!output}><Download size={17} aria-hidden="true"/></button>
+            </div>
+          </div>
+          <div className="output-body">
+            <CodeEditor value={output} readOnly label="Obfuscated Lua output"/>
+            {!output && <div className="empty-output" aria-hidden="true"><div className="empty-icon"><EyeOff size={24}/></div><p>No output yet.</p><span>Run obfuscate to see your code.</span></div>}
+          </div>
+          <div className="pane-footer"><span><i className="file-dot"/> Lua</span><span><span>{lineCount(output)} {lineCount(output) === 1 ? 'line' : 'lines'}</span><span className="footer-divider">·</span><span>{output ? size(new Blob([output]).size) : '0 B'}</span><span className="encoding"><span className="footer-divider">·</span> UTF-8</span></span></div>
+        </div>
+      </div>
+
+      <div className="workspace-bottom">
+        <div className="run-options wrap">
+          {optionRow.map(([key, label]) => <button key={key} className="option-toggle" onClick={() => toggle(key)} aria-pressed={options[key]} disabled={key === 'oneTime' && !options.host}><span className={`checkbox ${options[key] ? 'checked' : ''}`}>{options[key] && <Check size={11} aria-hidden="true"/>}</span> {label}</button>)}
+          <label className="obf-expire">Link expires
+            <select className="obf-select" value={options.expire} disabled={!options.host} onChange={event => { setOptions(prev => ({ ...prev, expire: event.target.value })); setResult(null); }} aria-label="Link expiry">
+              <option value="0">Never</option>
+              <option value="1">1 hour</option>
+              <option value="24">24 hours</option>
+              <option value="168">7 days</option>
+            </select>
+          </label>
+        </div>
+        <button className="deobfuscate-button" onClick={runObfuscate} disabled={status === 'working'} title="Ctrl or Command + Enter" aria-keyshortcuts="Control+Enter Meta+Enter">{status === 'working' ? <LoaderCircle className="spin" size={18} aria-hidden="true"/> : <EyeOff size={17} aria-hidden="true"/>}{status === 'working' ? 'Obfuscating…' : options.host ? 'Obfuscate + host' : 'Obfuscate'}<CornerDownLeft size={16} aria-hidden="true"/></button>
+      </div>
+      <div className="status-bar">
+        <div className={error ? 'status-message error' : 'status-message'} role="status" aria-live="polite">{status === 'working' ? <LoaderCircle size={15} className="spin" aria-hidden="true"/> : error ? <CircleAlert size={15} aria-hidden="true"/> : status === 'done' ? <Check size={15} aria-hidden="true"/> : <i className="status-dot"/>}<span>{error || message}</span></div>
+        <div className="status-note">{options.host ? <Server size={13} aria-hidden="true"/> : <LockKeyhole size={13} aria-hidden="true"/>}<span>{options.host ? 'Hosted on the tungvctung server' : 'Runs in your browser'}</span></div>
+      </div>
+
+      {result && <div className="loadstring-box">
+        <div className="loadstring-title"><Link2 size={16} aria-hidden="true"/><span>Your loadstring</span></div>
+        <code className="loadstring-code">{snippet}</code>
+        <div className="loadstring-actions">
+          <button className="button button-upload" onClick={() => copyText(snippet, setCopiedLink)}>{copiedLink ? <Check size={15} aria-hidden="true"/> : <Copy size={15} aria-hidden="true"/>} {copiedLink ? 'Copied!' : 'Copy loadstring'}</button>
+          <a className="button button-upload" href={result.path} target="_blank" rel="noreferrer">Open raw link</a>
+          <button className="button button-danger" onClick={deleteLink}><Trash2 size={15} aria-hidden="true"/> Delete link</button>
+        </div>
+        {result.oneTime && <p className="loadstring-note">One-time link - it deletes itself on the server after the first run. Wrong tries and blocked fetchers do not use it up.</p>}
+        {!result.persistent && <p className="loadstring-note warn">Heads up - server storage is not connected yet, so links can die if the server restarts. Download the output as a backup.</p>}
+        {stats && <p className="loadstring-note">{stats.strings} strings encrypted · {stats.numbers} numbers encoded · {stats.renamed} locals renamed{stats.mode === 'token' && options.rename ? ' (locals left alone - Luau syntax)' : ''}</p>}
+      </div>}
+    </section>
+  </>;
 }
 
 export default function App() {
@@ -367,6 +586,7 @@ export default function App() {
         <span className="nav-divider"/>
         <div className="header-actions">
           <a className={page === 'home' ? 'header-action nav-home active' : 'header-action nav-home'} href="/" onClick={event => follow(event, '/')} aria-current={page === 'home' ? 'page' : undefined} aria-label="Home"><House aria-hidden="true"/><span>Home</span></a>
+          <a className={page === 'obfuscate' ? 'header-action nav-tool active' : 'header-action nav-tool'} href="/obfuscator" onClick={event => follow(event, '/obfuscator')} aria-current={page === 'obfuscate' ? 'page' : undefined} aria-label="Obfuscator"><EyeOff aria-hidden="true"/><span className="nav-long">Obfuscator</span><span className="nav-short">Obf</span></a>
           <a className={page === 'workspace' ? 'header-action nav-tool active' : 'header-action nav-tool'} href="/deobfuscator" onClick={event => follow(event, '/deobfuscator')} aria-current={page === 'workspace' ? 'page' : undefined} aria-label="Deobfuscator"><Code2 aria-hidden="true"/><span className="nav-long">Deobfuscator</span><span className="nav-short">Tool</span></a>
           <a className={page === 'samples' ? 'header-action nav-samples active' : 'header-action nav-samples'} href="/samples" onClick={event => follow(event, '/samples')} aria-current={page === 'samples' ? 'page' : undefined} aria-label="Samples"><Layers3 aria-hidden="true"/><span>Samples</span></a>
         </div>
@@ -378,9 +598,11 @@ export default function App() {
     </header>
 
     <main className={page === 'home' ? 'landing-main' : 'content-main'}>
-      {page === 'home' && <section className="landing" aria-labelledby="home-title"><div className="landing-content"><Logo className="hero-logo" alt="tungvctung logo"/><h1 id="home-title">tungvctung</h1><p>tung tung deobf for Lua and Luau.</p><div className="landing-actions"><a className="landing-button primary" href="/deobfuscator" onClick={event => follow(event, '/deobfuscator')}><Code2 size={18} aria-hidden="true"/>Open deobfuscator</a><a className="landing-button secondary" href="/samples" onClick={event => follow(event, '/samples')}><Layers3 size={18} aria-hidden="true"/>View samples</a></div></div></section>}
+      {page === 'home' && <section className="landing" aria-labelledby="home-title"><div className="landing-content"><Logo className="hero-logo" alt="tungvctung logo"/><h1 id="home-title">tungvctung</h1><p>tung tung obfuscator and deobfuscator for Lua and Luau, with hosted loadstrings.</p><div className="landing-actions"><a className="landing-button primary" href="/obfuscator" onClick={event => follow(event, '/obfuscator')}><EyeOff size={18} aria-hidden="true"/>Open obfuscator</a><a className="landing-button secondary" href="/deobfuscator" onClick={event => follow(event, '/deobfuscator')}><Code2 size={18} aria-hidden="true"/>Open deobfuscator</a><a className="landing-button secondary" href="/samples" onClick={event => follow(event, '/samples')}><Layers3 size={18} aria-hidden="true"/>View samples</a></div></div></section>}
 
       {page === 'samples' && <SamplesPage onOpen={openSample}/>}
+
+      {page === 'obfuscate' && <ObfuscatorPage/>}
 
       {page === 'workspace' && <>
       <section className="hero" aria-labelledby="page-title">
@@ -463,7 +685,7 @@ export default function App() {
         </> : <>
           <div className="eyebrow"><BookOpen size={16} aria-hidden="true"/> HELP</div>
           <h2>How it works.</h2>
-          <p>tung tung deobf reads Dexfuscator 1.0.7 scripts without running them.</p>
+          <p>tungvctung obfuscates scripts with server-hosted loadstrings, and reads Dexfuscator 1.0.7 scripts without running them.</p>
           <ol><li><span>01</span><div><strong>Paste or open a script</strong><p>Use Lua or Luau text, or choose a sample.</p></div></li><li><span>02</span><div><strong>Click Deobfuscate</strong><p>The tool decodes the script and rebuilds readable Lua.</p></div></li><li><span>03</span><div><strong>Take the output with you</strong><p>Copy it or download it as a .lua file.</p></div></li></ol>
           <button className="button button-upload" onClick={closeModal}>Back to workspace <ArrowRight size={16} aria-hidden="true"/></button>
         </>}

@@ -1,6 +1,25 @@
 # tungvctung
 
-**tung tung deobf** is a local-first deobfuscator for Lua and Luau scripts protected with Dexfuscator 1.0.7, with a Vite/React workspace ready for Vercel.
+**tungvctung** is an obfuscator with server-hosted loadstrings, plus the
+**tung tung deobf** deobfuscator for Lua and Luau scripts protected with
+Dexfuscator 1.0.7, with a Vite/React workspace ready for Vercel.
+
+## Obfuscator + loadstrings
+
+Paste a script on `/obfuscator` - it is obfuscated on the server
+(`src/lib/obfuscate.js`, shared with the browser) and hosted behind a
+loadstring:
+
+```lua
+loadstring(game:HttpGet("https://tungvctung.vercel.app/s/<id>?k=<fetchToken>"))()
+```
+
+Links are one-time by default: after the first successful fetch the server
+deletes the script, so it disappears once run. Wrong keys and blocked
+fetchers (scraper user-agents, direct browser opens) do not burn the link.
+See `obfuscator/README.md` for the IronBrew1/IronBrew3 desktop engines kept
+in `obfuscator/` and for storage setup (connect a free KV/Upstash store on
+the Vercel project so links survive restarts).
 
 ## Run
 

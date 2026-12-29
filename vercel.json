@@ -4,8 +4,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/obfuscator", "destination": "/index.html" },
+    { "source": "/obfuscate", "destination": "/index.html" },
     { "source": "/deobfuscator", "destination": "/index.html" },
     { "source": "/workspace", "destination": "/index.html" },
-    { "source": "/samples", "destination": "/index.html" }
+    { "source": "/samples", "destination": "/index.html" },
+    { "source": "/s/:id", "destination": "/api/s/:id" }
   ]
 }
