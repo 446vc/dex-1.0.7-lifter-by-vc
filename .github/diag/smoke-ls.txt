@@ -1,34 +1,40 @@
 == SMOKE ==
-total 108
-drwxr-xr-x 3 runner runner  4096 Dec 29 10:00 .
-drwxr-xr-x 9 runner runner  4096 Dec 29 10:00 ..
--rw-r--r-- 1 runner runner    38 Dec 29 10:00 actual-ib3.txt
--rw-r--r-- 1 runner runner    38 Dec 29 10:00 expected.txt
--rw-r--r-- 1 runner runner 37843 Dec 29 10:00 ib1-build.log
--rw-r--r-- 1 runner runner  1477 Dec 29 10:00 ib1-cli-output.txt
-drwxr-xr-x 3 runner runner  4096 Dec 29 10:00 ib1run
--rw-r--r-- 1 runner runner 39707 Dec 29 10:00 ib3-out.lua
--rw-r--r-- 1 runner runner   242 Dec 29 10:00 input.lua
+total 296
+drwxr-xr-x 3 runner runner   4096 Dec 29 10:02 .
+drwxr-xr-x 9 runner runner   4096 Dec 29 10:02 ..
+-rw-r--r-- 1 runner runner     38 Dec 29 10:02 actual-ib1.txt
+-rw-r--r-- 1 runner runner     38 Dec 29 10:01 actual-ib3.txt
+-rw-r--r-- 1 runner runner     38 Dec 29 10:01 expected.txt
+-rw-r--r-- 1 runner runner     38 Dec 29 10:02 expected51.txt
+-rw-r--r-- 1 runner runner  37843 Dec 29 10:01 ib1-build.log
+-rw-r--r-- 1 runner runner      6 Dec 29 10:02 ib1-cli-output.txt
+-rw-r--r-- 1 runner runner      0 Dec 29 10:02 ib1-diff.txt
+-rw-r--r-- 1 runner runner      0 Dec 29 10:02 ib1-exec-error.txt
+-rw-r--r-- 1 runner runner      0 Dec 29 10:02 ib1-expected-error.txt
+-rw-r--r-- 1 runner runner 184955 Dec 29 10:02 ib1-out-backup.lua
+drwxr-xr-x 2 runner runner   4096 Dec 29 10:02 ib1run
+-rw-r--r-- 1 runner runner  32877 Dec 29 10:01 ib3-out.lua
+-rw-r--r-- 1 runner runner    242 Dec 29 10:02 input.lua
 == ib1run ==
-total 12
-drwxr-xr-x 3 runner runner 4096 Dec 29 10:00 .
-drwxr-xr-x 3 runner runner 4096 Dec 29 10:00 ..
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:00 temp
+total 192
+drwxr-xr-x 2 runner runner   4096 Dec 29 10:02 .
+drwxr-xr-x 3 runner runner   4096 Dec 29 10:02 ..
+-rw-r--r-- 1 runner runner 184955 Dec 29 10:02 out.lua
 == IB1OUT ==
 total 1832
-drwxr-xr-x 2 runner runner   4096 Dec 29 10:00 .
-drwxr-xr-x 3 runner runner   4096 Dec 29 10:00 ..
--rwxr-xr-x 1 runner runner  72504 Dec 29 10:00 IronBrew1 CLI
--rw-r--r-- 1 runner runner   4392 Dec 29 10:00 IronBrew1 CLI.deps.json
--rw-r--r-- 1 runner runner   7680 Dec 29 10:00 IronBrew1 CLI.dll
--rw-r--r-- 1 runner runner  11492 Dec 29 10:00 IronBrew1 CLI.pdb
--rw-r--r-- 1 runner runner    328 Dec 29 10:00 IronBrew1 CLI.runtimeconfig.json
--rw-r--r-- 1 runner runner 308736 Dec 29 10:00 IronBrew1.dll
--rw-r--r-- 1 runner runner  90108 Dec 29 10:00 IronBrew1.pdb
+drwxr-xr-x 2 runner runner   4096 Dec 29 10:01 .
+drwxr-xr-x 3 runner runner   4096 Dec 29 10:01 ..
+-rwxr-xr-x 1 runner runner  72504 Dec 29 10:01 IronBrew1 CLI
+-rw-r--r-- 1 runner runner   4392 Dec 29 10:01 IronBrew1 CLI.deps.json
+-rw-r--r-- 1 runner runner   7680 Dec 29 10:01 IronBrew1 CLI.dll
+-rw-r--r-- 1 runner runner  11492 Dec 29 10:01 IronBrew1 CLI.pdb
+-rw-r--r-- 1 runner runner    328 Dec 29 10:01 IronBrew1 CLI.runtimeconfig.json
+-rw-r--r-- 1 runner runner 308224 Dec 29 10:01 IronBrew1.dll
+-rw-r--r-- 1 runner runner  90060 Dec 29 10:01 IronBrew1.pdb
 -rwxr--r-- 1 runner runner  31744 Mar 10  2024 Loretta.CodeAnalysis.Lua.Experimental.dll
 -rwxr--r-- 1 runner runner 516096 Mar 10  2024 Loretta.CodeAnalysis.Lua.dll
 -rwxr--r-- 1 runner runner 479232 Mar 10  2024 Loretta.CodeAnalysis.dll
--rwxr-xr-x 1 runner runner 233864 Dec 29 10:00 LuaCompiler-O.so
+-rwxr-xr-x 1 runner runner 233864 Dec 29 10:01 LuaCompiler-O.so
 -rwxr--r-- 1 runner runner  43520 Nov 10  2022 SimpleBase.dll
 -rwxr--r-- 1 runner runner  45056 Jan 21  2022 Tsu.dll
--rw-r--r-- 1 runner runner    727 Dec 29 09:59 darkluaconfig.json
+-rw-r--r-- 1 runner runner    727 Dec 29 10:01 darkluaconfig.json

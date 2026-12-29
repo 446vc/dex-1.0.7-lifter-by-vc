@@ -1,11 +1,1 @@
-ERROR
-System.InvalidOperationException: Sequence contains no matching element
-   at System.Linq.ThrowHelper.ThrowNoMatchException()
-   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source, Func`2 predicate)
-   at IronBrew1.Obfuscation.VM.SecurityPipeline.EnableSecurity(Chunk lPrototype, ObfuscationSettings settings, ObfuscationContext context, Boolean IsMain) in /home/runner/work/dex-1.0.7-lifter-by-vc/dex-1.0.7-lifter-by-vc/obfuscator/ironbrew1/IronBrew1/Obfuscation/VM/SecurityPipeline.cs:line 1346
-   at IronBrew1.IronBrew.Obfuscate(String path, String input, ObfuscationSettings settings, String& error) in /home/runner/work/dex-1.0.7-lifter-by-vc/dex-1.0.7-lifter-by-vc/obfuscator/ironbrew1/IronBrew1/Program.cs:line 215
-ERR: System.InvalidOperationException: Sequence contains no matching element
-   at System.Linq.ThrowHelper.ThrowNoMatchException()
-   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source, Func`2 predicate)
-   at IronBrew1.Obfuscation.VM.SecurityPipeline.EnableSecurity(Chunk lPrototype, ObfuscationSettings settings, ObfuscationContext context, Boolean IsMain) in /home/runner/work/dex-1.0.7-lifter-by-vc/dex-1.0.7-lifter-by-vc/obfuscator/ironbrew1/IronBrew1/Obfuscation/VM/SecurityPipeline.cs:line 1346
-   at IronBrew1.IronBrew.Obfuscate(String path, String input, ObfuscationSettings settings, String& error) in /home/runner/work/dex-1.0.7-lifter-by-vc/dex-1.0.7-lifter-by-vc/obfuscator/ironbrew1/IronBrew1/Program.cs:line 215
+Done!
