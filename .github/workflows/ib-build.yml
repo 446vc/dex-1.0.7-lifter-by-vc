@@ -96,48 +96,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "IB1REALRUN_START"
           dotnet build "obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj" -c Release
           IB1OUT="$GITHUB_WORKSPACE/obfuscator/ironbrew1/IronBrew1 CLI/bin/Release/net8.0"
           echo "IB1OUT=$IB1OUT" >> "$GITHUB_ENV"
           cp "$RUNNER_TEMP/bin/LuaCompiler-O.so" "$IB1OUT/"
-          ls "$IB1OUT"
           mkdir -p "$SMOKE/ib1run"
           cd "$SMOKE/ib1run"
-          set +e
-          dotnet "$IB1OUT/IronBrew1 CLI.dll" "$SMOKE/input.lua" > "$SMOKE/ib1-cli-output.txt" 2>&1
-          CLI_EXIT=$?
-          echo "CLI_EXIT=$CLI_EXIT" >> "$SMOKE/ib1-cli-output.txt"
-          cat "$SMOKE/ib1-cli-output.txt" || true
-          echo "CLI_OUTPUT_SHOWN"
-          ls -la
-          echo "IB1_DIAG ls-done cli_exit=$CLI_EXIT"
-          if [ ! -s out.lua ]; then echo "::warning::NO out.lua produced - cli_exit=$CLI_EXIT"; ls -la temp 2>/dev/null || echo "no temp dir either"; else echo "out.lua size: $(wc -c < out.lua) bytes, $(wc -l < out.lua) lines"; head -n 3 out.lua || true; cp out.lua "$SMOKE/ib1-out-backup.lua" || true; od -c out.lua | head -15 || true; fi
-          echo "::error::IB1_DIAG_MIDPATH cli=$CLI_EXIT"
-          lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt" 2> "$SMOKE/ib1-expected-error.txt" || echo "expected run failed"
-          lua51 out.lua > "$SMOKE/actual-ib1.txt" 2> "$SMOKE/ib1-exec-error.txt" || echo "IB1 output failed to execute - see error file"
-          cat "$SMOKE/ib1-exec-error.txt"
-          echo "EXPECTED_HEAD:"; head -5 "$SMOKE/expected51.txt"
-          echo "ACTUAL_HEAD:"; head -5 "$SMOKE/actual-ib1.txt"
-          diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt" || echo "IB1 DIFF (expected above)"
+          dotnet "$IB1OUT/IronBrew1 CLI.dll" "$SMOKE/input.lua"
+          test -s out.lua
+          cp out.lua "$SMOKE/ib1-out-backup.lua"
+          lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt"
+          lua51 out.lua > "$SMOKE/actual-ib1.txt"
+          diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt"
           echo "IB1 SMOKE PASS"
-          echo "::error::IB1_DIAG_END cli_exit=$CLI_EXIT"
-          # surface first 300 bytes of out.lua in the step summary - readable via API
-          {
-            echo "### IB1 output head"
-            echo '```lua'
-            head -c 300 out.lua 2>/dev/null || echo "(no out.lua)"
-            echo
-            echo '```'
-            echo "### IB1 cli output"
-            echo '```'
-            head -40 "$SMOKE/ib1-cli-output.txt"
-            echo '```'
-            echo "### IB1 exec error"
-            echo '```'
-            cat "$SMOKE/ib1-exec-error.txt" 2>/dev/null || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload smoke artifacts
         if: always()
