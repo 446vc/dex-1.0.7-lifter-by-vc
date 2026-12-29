@@ -56,12 +56,12 @@ jobs:
           curl -fsSL https://github.com/lua/lua/archive/refs/tags/v5.1.1.tar.gz -o /tmp/lua.tar.gz
           mkdir -p "$RUNNER_TEMP/lua-src"
           tar xzf /tmp/lua.tar.gz -C "$RUNNER_TEMP/lua-src" --strip-components=1
-          ls "$RUNNER_TEMP/lua-src/src" | head -40
-          gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I"$RUNNER_TEMP/lua-src/src" \
-            $(ls "$RUNNER_TEMP/lua-src/src"/*.c | grep -vE '/(lua|luac|print)\.c$') \
+          ls "$RUNNER_TEMP/lua-src" | head -40
+          gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I"$RUNNER_TEMP/lua-src" \
+            $(ls "$RUNNER_TEMP/lua-src"/*.c | grep -vE '/(lua|luac|print)\.c$') \
             -o "$RUNNER_TEMP/bin/LuaCompiler-O.so" -lm -ldl
-          gcc -O2 -DLUA_USE_POSIX -I"$RUNNER_TEMP/lua-src/src" \
-            $(ls "$RUNNER_TEMP/lua-src/src"/*.c | grep -vE '/(luac|print)\.c$') \
+          gcc -O2 -DLUA_USE_POSIX -I"$RUNNER_TEMP/lua-src" \
+            $(ls "$RUNNER_TEMP/lua-src"/*.c | grep -vE '/(luac|print)\.c$') \
             -o "$RUNNER_TEMP/bin/lua51" -lm -ldl
           lua51 -v
           cat > "$SMOKE/input.lua" <<'LUAEOF'
