@@ -8,7 +8,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # Lua 5.1 built as LuaCompiler-O.so - the native library IronBrew1 P/Invokes.
-RUN wget -q https://github.com/lua/lua/archive/refs/tags/v5.1.5.tar.gz -O /tmp/lua.tar.gz \
+RUN wget -q https://github.com/lua/lua/archive/refs/tags/v5.1.1.tar.gz -O /tmp/lua.tar.gz \
  && mkdir -p /tmp/lua-src \
  && tar xzf /tmp/lua.tar.gz -C /tmp/lua-src --strip-components=1 \
  && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src/src \

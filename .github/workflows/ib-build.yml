@@ -24,37 +24,47 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      - name: Download tools (luau, darklua, Lua 5.1 native lib)
+      - name: Download luau
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/bin" "$RUNNER_TEMP/smoke" "$RUNNER_TEMP/luau"
           echo "SMOKE=$RUNNER_TEMP/smoke" >> "$GITHUB_ENV"
-          # Luau compiler + interpreter (IronBrew3 shells out to luau-compile)
           curl -fsSL https://github.com/luau-lang/luau/releases/download/0.685/luau-ubuntu.zip -o /tmp/luau.zip
           unzip -q /tmp/luau.zip -d "$RUNNER_TEMP/luau"
+          ls "$RUNNER_TEMP/luau"
           cp "$RUNNER_TEMP/luau/luau-compile" "$RUNNER_TEMP/luau/luau" "$RUNNER_TEMP/bin/"
           chmod +x "$RUNNER_TEMP/bin/luau-compile" "$RUNNER_TEMP/bin/luau"
-          # darklua (IronBrew1 shells out to `darklua`)
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          luau --help | head -2 || true
+
+      - name: Download darklua
+        shell: bash
+        run: |
+          set -euo pipefail
           curl -fsSL https://github.com/seaofvoices/darklua/releases/download/v0.19.0/darklua-linux-x86_64.zip -o /tmp/darklua.zip
           unzip -q /tmp/darklua.zip -d "$RUNNER_TEMP/darklua"
+          find "$RUNNER_TEMP/darklua" -type f | head -20
           find "$RUNNER_TEMP/darklua" -type f -name darklua -exec cp {} "$RUNNER_TEMP/bin/darklua" \;
           chmod +x "$RUNNER_TEMP/bin/darklua"
-          # Lua 5.1.5 as LuaCompiler-O.so (IronBrew1 P/Invoke target) + lua51 interpreter
-          curl -fsSL https://github.com/lua/lua/archive/refs/tags/v5.1.5.tar.gz -o /tmp/lua.tar.gz
+          darklua --version
+
+      - name: Build Lua 5.1.1 native lib + interpreter
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/lua/lua/archive/refs/tags/v5.1.1.tar.gz -o /tmp/lua.tar.gz
           mkdir -p "$RUNNER_TEMP/lua-src"
           tar xzf /tmp/lua.tar.gz -C "$RUNNER_TEMP/lua-src" --strip-components=1
+          ls "$RUNNER_TEMP/lua-src/src" | head -40
           gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I"$RUNNER_TEMP/lua-src/src" \
             $(ls "$RUNNER_TEMP/lua-src/src"/*.c | grep -vE '/(lua|luac|print)\.c$') \
             -o "$RUNNER_TEMP/bin/LuaCompiler-O.so" -lm -ldl
           gcc -O2 -DLUA_USE_POSIX -I"$RUNNER_TEMP/lua-src/src" \
             $(ls "$RUNNER_TEMP/lua-src/src"/*.c | grep -vE '/(luac|print)\.c$') \
             -o "$RUNNER_TEMP/bin/lua51" -lm -ldl
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           lua51 -v
-          luau --help | head -2 || true
-          darklua --version
-          cat > "$RUNNER_TEMP/smoke/input.lua" <<'LUAEOF'
+          cat > "$SMOKE/input.lua" <<'LUAEOF'
           local msg = "tungvctung smoke"
           local function add(a, b) return a + b end
           local total = 0
@@ -64,7 +74,7 @@ jobs:
           print(t.name, t.n, string.upper("vm"))
           print"done"
           LUAEOF
-          cat "$RUNNER_TEMP/smoke/input.lua"
+          cat "$SMOKE/input.lua"
 
       - name: IB3 real run (obfuscate + execute with luau)
         shell: bash
