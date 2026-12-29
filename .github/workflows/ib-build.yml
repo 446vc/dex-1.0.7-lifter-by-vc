@@ -95,20 +95,34 @@ jobs:
       - name: IB1 real run (obfuscate + execute with lua 5.1)
         shell: bash
         run: |
-          set -euo pipefail
-          dotnet build "obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj" -c Release
+          set -uo pipefail
+          dotnet build "obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj" -c Release > "$SMOKE/ib1-build.log" 2>&1
+          B=$?
+          if [ $B -ne 0 ]; then echo "::error::IB1FAIL build_exit=$B :: $(grep -m1 'error' "$SMOKE/ib1-build.log" | head -c 200)"; exit 1; fi
           IB1OUT="$GITHUB_WORKSPACE/obfuscator/ironbrew1/IronBrew1 CLI/bin/Release/net8.0"
           echo "IB1OUT=$IB1OUT" >> "$GITHUB_ENV"
           cp "$RUNNER_TEMP/bin/LuaCompiler-O.so" "$IB1OUT/"
           mkdir -p "$SMOKE/ib1run"
           cd "$SMOKE/ib1run"
-          dotnet "$IB1OUT/IronBrew1 CLI.dll" "$SMOKE/input.lua"
-          test -s out.lua
+          dotnet "$IB1OUT/IronBrew1 CLI.dll" "$SMOKE/input.lua" > "$SMOKE/ib1-cli-output.txt" 2>&1
+          C=$?
+          HASOUT=$(test -s out.lua && echo yes || echo "no ($(ls | tr '\n' ' ' | head -c 120))")
+          echo "::warning::IB1INFO cli_exit=$C out=$HASOUT cli_head=$(head -3 "$SMOKE/ib1-cli-output.txt" | tr '\n' '|' | head -c 220)"
+          if [ $C -ne 0 ] || [ "$HASOUT" != "yes" ]; then echo "::error::IB1FAIL cli_exit=$C out=$HASOUT"; exit 1; fi
           cp out.lua "$SMOKE/ib1-out-backup.lua"
-          lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt"
-          lua51 out.lua > "$SMOKE/actual-ib1.txt"
-          diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt"
-          echo "IB1 SMOKE PASS"
+          echo "::warning::IB1INFO out_head=$(head -c 160 out.lua | tr '\n\t' '  ')"
+          lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt" 2> "$SMOKE/ib1-expected-error.txt"
+          E=$?
+          lua51 out.lua > "$SMOKE/actual-ib1.txt" 2> "$SMOKE/ib1-exec-error.txt"
+          A=$?
+          echo "::warning::IB1INFO lua_expected_exit=$E lua_out_exit=$A exec_err=$(head -1 "$SMOKE/ib1-exec-error.txt" | head -c 180)"
+          if [ $A -ne 0 ]; then echo "::error::IB1FAIL out.lua execution exit=$A err=$(head -1 "$SMOKE/ib1-exec-error.txt" | head -c 180)"; exit 1; fi
+          if diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt" > "$SMOKE/ib1-diff.txt"; then
+            echo "IB1 SMOKE PASS"
+          else
+            echo "::error::IB1FAIL output diff :: $(head -6 "$SMOKE/ib1-diff.txt" | tr '\n' '|' | head -c 300)"
+            exit 1
+          fi
 
       - name: Upload smoke artifacts
         if: always()
