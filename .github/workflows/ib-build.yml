@@ -97,7 +97,6 @@ jobs:
       - name: IB1 real run (obfuscate + execute with lua 5.1)
         shell: bash
         run: |
-          echo "::error::IB1MARKER step-start"
           set -uo pipefail
           dotnet build "obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj" -c Release > "$SMOKE/ib1-build.log" 2>&1
           B=$?
@@ -178,7 +177,7 @@ jobs:
           echo "DOCKER BUILD PASS"
 
       - name: Push IB1 diagnostics to repo
-        if: always()
+        if: failure()
         shell: bash
         run: |
           mkdir -p .github/diag
@@ -196,5 +195,5 @@ jobs:
             echo "no diag changes to push"
           else
             git commit -m "ci diag [skip ci]" || true
-            git push origin "HEAD:${{ github.ref_name }}" || echo "diag push failed"
+            git push -f origin "HEAD:refs/heads/ci-diagnostics" || echo "diag push failed"
           fi
