@@ -119,8 +119,8 @@ jobs:
           cat "$SMOKE/ib1-exec-error.txt"
           echo "EXPECTED_HEAD:"; head -5 "$SMOKE/expected51.txt"
           echo "ACTUAL_HEAD:"; head -5 "$SMOKE/actual-ib1.txt"
-          if diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt"; then echo "IB1 OUTPUT MATCHES"; else echo "IB1 DIFF FOUND (above)"; fi
-          echo "IB1 SMOKE PASS (soft)"
+          diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt"
+          echo "IB1 SMOKE PASS"
           echo "::error::IB1_DIAG_END cli_exit=$CLI_EXIT"
           # surface first 300 bytes of out.lua in the step summary - readable via API
           {
