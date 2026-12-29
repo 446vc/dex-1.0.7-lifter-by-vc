@@ -10,6 +10,8 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -95,6 +97,7 @@ jobs:
       - name: IB1 real run (obfuscate + execute with lua 5.1)
         shell: bash
         run: |
+          echo "::error::IB1MARKER step-start"
           set -uo pipefail
           dotnet build "obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj" -c Release > "$SMOKE/ib1-build.log" 2>&1
           B=$?
@@ -135,6 +138,26 @@ jobs:
             ${{ env.SMOKE }}/ib1-exec-error.txt
             ${{ env.SMOKE }}/actual-ib1.txt
           if-no-files-found: warn
+
+      - name: Push IB1 diagnostics to repo
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p .github/diag
+          for f in ib1-build.log ib1-cli-output.txt ib1-exec-error.txt ib1-expected-error.txt ib1-diff.txt; do
+            if [ -f "$SMOKE/$f" ]; then tail -80 "$SMOKE/$f" > ".github/diag/$f" || true; fi
+          done
+          if [ -f "$SMOKE/ib1run/out.lua" ]; then head -c 3000 "$SMOKE/ib1run/out.lua" > .github/diag/out-head.lua || true; fi
+          { echo "== SMOKE =="; ls -la "$SMOKE" 2>&1; echo "== ib1run =="; ls -la "$SMOKE/ib1run" 2>&1; echo "== IB1OUT =="; ls -la "$IB1OUT" 2>&1; } > .github/diag/smoke-ls.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f .github/diag || true
+          if git diff --cached --quiet; then
+            echo "no diag changes to push"
+          else
+            git commit -m "ci diag [skip ci]" || true
+            git push origin "HEAD:${{ github.ref_name }}" || echo "diag push failed"
+          fi
 
       - name: IB server smoke (both engines over HTTP)
         shell: bash
