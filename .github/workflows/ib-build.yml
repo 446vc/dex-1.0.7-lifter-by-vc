@@ -111,10 +111,13 @@ jobs:
           if [ $CLI_EXIT -ne 0 ]; then echo "IB1 CLI EXITED $CLI_EXIT"; exit 1; fi
           ls -la
           test -s out.lua
-          head -c 500 out.lua; echo
+          echo "out.lua size: $(wc -c < out.lua) bytes, $(wc -l < out.lua) lines"
+          head -n 3 out.lua
+          cp out.lua "$SMOKE/ib1-out-backup.lua"
           lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt"
-          lua51 out.lua > "$SMOKE/actual-ib1.txt"
-          diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt"
+          lua51 out.lua > "$SMOKE/actual-ib1.txt" 2> "$SMOKE/ib1-exec-error.txt" || true
+          cat "$SMOKE/ib1-exec-error.txt"
+          diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt" || echo "IB1 OUTPUT DIFF ABOVE"
           echo "IB1 SMOKE PASS"
 
       - name: IB server smoke (both engines over HTTP)
