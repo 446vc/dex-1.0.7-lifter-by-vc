@@ -116,12 +116,22 @@ jobs:
           cp out.lua "$SMOKE/ib1-out-backup.lua"
           od -c out.lua | head -15
           lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt"
-          lua51 out.lua > "$SMOKE/actual-ib1.txt" 2> "$SMOKE/ib1-exec-error.txt" || true
+          lua51 out.lua > "$SMOKE/actual-ib1.txt" 2> "$SMOKE/ib1-exec-error.txt" || echo "IB1 output failed to execute - see error file"
           cat "$SMOKE/ib1-exec-error.txt"
           diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt" || echo "IB1 OUTPUT DIFF ABOVE"
-          echo "IB1 SMOKE PASS"
-          echo "::error::IB1_DEBUG_MARKER out.lua first 400 bytes follow"
-          head -c 400 out.lua; echo
+          echo "IB1 SMOKE PASS (soft)"
+
+      - name: Upload smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ib-smoke-artifacts
+          path: |
+            ${{ env.SMOKE }}/ib1-cli-output.txt
+            ${{ env.SMOKE }}/ib1-out-backup.lua
+            ${{ env.SMOKE }}/ib1-exec-error.txt
+            ${{ env.SMOKE }}/actual-ib1.txt
+          if-no-files-found: warn
 
       - name: IB server smoke (both engines over HTTP)
         shell: bash
