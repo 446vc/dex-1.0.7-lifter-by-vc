@@ -1,0 +1,11 @@
+# Render blueprint for the tungvctung IB server (real IronBrew3 + IronBrew1).
+# Render reads this from the repo default branch. Manual alternative:
+# New Web Service -> connect this repo -> Runtime: Docker ->
+# Dockerfile path: ./obfuscator/server/Dockerfile
+services:
+  - type: web
+    name: tungvctung-ib
+    runtime: docker
+    dockerfilePath: ./obfuscator/server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health

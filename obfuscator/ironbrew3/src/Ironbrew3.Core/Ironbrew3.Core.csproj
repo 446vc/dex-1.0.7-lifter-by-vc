@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Update="Lua\**">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+    <!-- tungvctung: removed unused Bogus + Discord.Net references (no code uses them); keeps the server build lean -->
+    <ItemGroup>
+      <PackageReference Include="Loretta.CodeAnalysis.Lua" Version="0.2.14-nightly.5" />
+      <PackageReference Include="Loretta.CodeAnalysis.Lua.Experimental" Version="0.2.14-nightly.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Obfuscator\SyntaxTree\AstVmGenerator\Generators\What\Instructions\" />
+      <Folder Include="Obfuscator\SyntaxTree\AstVmGenerator\Generators\What\Instructions\Custom\" />
+    </ItemGroup>
+
+</Project>
