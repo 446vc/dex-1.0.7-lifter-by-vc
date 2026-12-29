@@ -159,11 +159,11 @@ jobs:
           python3 -c "import json,os; p=os.path.join(os.environ['SMOKE'],'input.lua'); open('/tmp/ib3-req.json','w').write(json.dumps({'engine':'ib3','code':open(p).read()})); open('/tmp/ib1-req.json','w').write(json.dumps({'engine':'ib1','code':open(p).read()}))"
           curl -fsS -X POST http://localhost:18080/obfuscate -H 'Content-Type: application/json' -d @/tmp/ib3-req.json -o "$SMOKE/server-ib3-resp.json"
           python3 -c "import json,os; d=json.load(open(os.environ['SMOKE']+'/server-ib3-resp.json')); open(os.environ['SMOKE']+'/server-ib3-out.lua','w').write(d['code']); print('ib3 resp engine:', d['engine'], 'ms:', d.get('ms'))"
-          luau "$SMOKE/server-ib3-out.lua" > "$SMOKE/server-ib3-actual.txt"
+          luau "$SMOKE/server-ib3-out.lua" > "$SMOKE/server-ib3-actual.txt" 2> "$SMOKE/server-ib3-exec-error.txt" || echo "::error::SRVIB3FAIL exec :: $(head -1 "$SMOKE/server-ib3-exec-error.txt" | head -c 200)"
           diff -u "$SMOKE/expected.txt" "$SMOKE/server-ib3-actual.txt"
           curl -fsS -X POST http://localhost:18080/obfuscate -H 'Content-Type: application/json' -d @/tmp/ib1-req.json -o "$SMOKE/server-ib1-resp.json"
           python3 -c "import json,os; d=json.load(open(os.environ['SMOKE']+'/server-ib1-resp.json')); open(os.environ['SMOKE']+'/server-ib1-out.lua','w').write(d['code']); print('ib1 resp engine:', d['engine'], 'ms:', d.get('ms'))"
-          lua51 "$SMOKE/server-ib1-out.lua" > "$SMOKE/server-ib1-actual.txt"
+          lua51 "$SMOKE/server-ib1-out.lua" > "$SMOKE/server-ib1-actual.txt" 2> "$SMOKE/server-ib1-exec-error.txt" || echo "::error::SRVIB1FAIL exec :: $(head -1 "$SMOKE/server-ib1-exec-error.txt" | head -c 200)"
           diff -u "$SMOKE/expected51.txt" "$SMOKE/server-ib1-actual.txt"
           echo "IB SERVER SMOKE PASS"
 
@@ -182,10 +182,12 @@ jobs:
         shell: bash
         run: |
           mkdir -p .github/diag
-          for f in ib1-build.log ib1-cli-output.txt ib1-exec-error.txt ib1-expected-error.txt ib1-diff.txt docker-build.log; do
+          for f in ib1-build.log ib1-cli-output.txt ib1-exec-error.txt ib1-expected-error.txt ib1-diff.txt docker-build.log server.log server-ib3-exec-error.txt server-ib1-exec-error.txt; do
             if [ -f "$SMOKE/$f" ]; then tail -250 "$SMOKE/$f" > ".github/diag/$f" || true; fi
           done
           if [ -f "$SMOKE/ib1run/out.lua" ]; then head -c 3000 "$SMOKE/ib1run/out.lua" > .github/diag/out-head.lua || true; fi
+          if [ -f "$SMOKE/server-ib3-out.lua" ]; then head -c 3000 "$SMOKE/server-ib3-out.lua" > .github/diag/server-ib3-head.lua || true; fi
+          if [ -f "$SMOKE/server-ib1-out.lua" ]; then head -c 3000 "$SMOKE/server-ib1-out.lua" > .github/diag/server-ib1-head.lua || true; fi
           { echo "== SMOKE =="; ls -la "$SMOKE" 2>&1; echo "== ib1run =="; ls -la "$SMOKE/ib1run" 2>&1; echo "== IB1OUT =="; ls -la "$IB1OUT" 2>&1; } > .github/diag/smoke-ls.txt || true
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
