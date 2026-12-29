@@ -11,8 +11,8 @@ RUN apt-get update \
 RUN wget -q https://github.com/lua/lua/archive/refs/tags/v5.1.1.tar.gz -O /tmp/lua.tar.gz \
  && mkdir -p /tmp/lua-src \
  && tar xzf /tmp/lua.tar.gz -C /tmp/lua-src --strip-components=1 \
- && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src/src \
-      $(ls /tmp/lua-src/src/*.c | grep -vE '/(lua|luac|print)\.c$') \
+  && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src \
+     $(ls /tmp/lua-src/*.c | grep -vE '/(lua|luac|print)\.c$') \
       -o /tmp/LuaCompiler-O.so -lm -ldl \
  && test -s /tmp/LuaCompiler-O.so
 
