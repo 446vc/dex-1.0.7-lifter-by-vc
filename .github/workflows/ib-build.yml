@@ -96,6 +96,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "IB1REALRUN_START"
           dotnet build "obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj" -c Release
           IB1OUT="$GITHUB_WORKSPACE/obfuscator/ironbrew1/IronBrew1 CLI/bin/Release/net8.0"
           echo "IB1OUT=$IB1OUT" >> "$GITHUB_ENV"
@@ -106,9 +107,9 @@ jobs:
           set +e
           dotnet "$IB1OUT/IronBrew1 CLI.dll" "$SMOKE/input.lua" > "$SMOKE/ib1-cli-output.txt" 2>&1
           CLI_EXIT=$?
-          set -e
           echo "CLI_EXIT=$CLI_EXIT" >> "$SMOKE/ib1-cli-output.txt"
-          cat "$SMOKE/ib1-cli-output.txt"
+          cat "$SMOKE/ib1-cli-output.txt" || true
+          echo "CLI_OUTPUT_SHOWN"
           ls -la
           echo "IB1_DIAG ls-done cli_exit=$CLI_EXIT"
           if [ ! -s out.lua ]; then echo "::warning::NO out.lua produced - cli_exit=$CLI_EXIT"; ls -la temp 2>/dev/null || echo "no temp dir either"; else echo "out.lua size: $(wc -c < out.lua) bytes, $(wc -l < out.lua) lines"; head -n 3 out.lua || true; cp out.lua "$SMOKE/ib1-out-backup.lua" || true; od -c out.lua | head -15 || true; fi
