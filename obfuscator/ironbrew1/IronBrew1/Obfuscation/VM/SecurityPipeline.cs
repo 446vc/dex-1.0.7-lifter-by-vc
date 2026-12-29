@@ -1336,6 +1336,13 @@ __IB1_GLOBAL_FOR_ENVIRONMENT__ = ObfuscatedEnv"
             lPrototype.FinalAntiTamperInstruction = antiTamperStackClear;
             lPrototype.UserCodeStartPc = ATList.Instructions.Count + 2;
 
+            for (int dbgIdx = 0; dbgIdx < ATList.Instructions.Count; dbgIdx++)
+            {
+                var dbgInst = ATList.Instructions[dbgIdx];
+                if (dbgInst.OpCode is Opcode.Jmp)
+                    Console.WriteLine($"ATDBG JMP idx={dbgIdx} A={dbgInst.A} B={dbgInst.B} C={dbgInst.C}");
+            }
+
             var persistentStackJump = ATList.Instructions.First(x =>
            x.OpCode is Opcode.Jmp && x.B == -1);
             persistentStackJump.InstructionReference = lPrototype.Instructions[ATList.Instructions.Count];

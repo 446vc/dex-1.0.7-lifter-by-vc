@@ -7,12 +7,15 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends gcc make wget unzip ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
-# Lua 5.1 built as LuaCompiler-O.so - the native library IronBrew1 P/Invokes.
-RUN wget -q https://github.com/lua/lua/archive/refs/tags/v5.1.1.tar.gz -O /tmp/lua.tar.gz \
+# Lua 5.1.5 built as LuaCompiler-O.so - the native library IronBrew1 P/Invokes.
+# Official lua.org tarball: IB1 expects 5.1.5 codegen
+# (e.g. `while true do end` compiles to a single self-JMP). The old
+# lua/lua git tags only go to 5.1.1, whose codegen differs.
+RUN wget -q https://www.lua.org/ftp/lua-5.1.5.tar.gz -O /tmp/lua.tar.gz \
  && mkdir -p /tmp/lua-src \
  && tar xzf /tmp/lua.tar.gz -C /tmp/lua-src --strip-components=1 \
-  && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src \
-     $(ls /tmp/lua-src/*.c | grep -vE '/(lua|luac|print)\.c$') \
+  && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src/src \
+     $(ls /tmp/lua-src/src/*.c | grep -vE '/(lua|luac|print)\.c$') \
       -o /tmp/LuaCompiler-O.so -lm -ldl \
  && test -s /tmp/LuaCompiler-O.so
 

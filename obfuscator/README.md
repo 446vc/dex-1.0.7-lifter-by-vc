@@ -20,7 +20,7 @@ loadstring(game:HttpGet("https://tungvctung.vercel.app/s/<id>?k=<fetchToken>"))(
   `ironbrew1/` (no LICENSE was in that zip - see `ironbrew1/NOTICE.md`).
   Custom bytecode VM via darklua preprocessing + a Lua 5.1 compiler
   library (`LuaCompiler-O`), which the server build compiles from the
-  official Lua 5.1.1 source.
+  official Lua 5.1.5 (official lua.org tarball) source.
 - **Web lite** - the small JS engine in `src/lib/obfuscate.js` (rolling
   string encryption, number encoding, scope-aware renaming). Fallback
   only, for when the IB server is not deployed. It is NOT the same
@@ -44,7 +44,7 @@ Changes made to the vendored engines (everything else untouched):
 Build context is the repo root; the Dockerfile is
 `obfuscator/server/Dockerfile`. It bundles: IB3 server (self-contained
 .NET 9), IB1 CLI (self-contained .NET 8), `luau-compile` 0.685 for IB3,
-`darklua` for IB1, and `LuaCompiler-O.so` built from Lua 5.1.1 for IB1.
+`darklua` for IB1, and `LuaCompiler-O.so` built from Lua 5.1.5 (official lua.org tarball) for IB1.
 
 - **Render (easiest):** dashboard -> New -> Web Service -> connect this
   repo -> Runtime: Docker, Dockerfile path
