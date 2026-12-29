@@ -37,7 +37,71 @@ function Logo({ className = '', alt = '' }) {
   return <img className={`logo-mark ${className}`} src="/icon.jpg?v=2" alt={alt} width="112" height="112" aria-hidden={alt ? undefined : 'true'}/>;
 }
 
-function Stars() {
+const PURPLE = '#b30fe6';
+const INK = '#140a18';
+const PAINT = '#ffffff';
+
+function splat(context, random, x, y, radius, color, { spikes = 10, spikeLength = [40, 180], drops = 16, dropRange = [20, 260], drips = 0, stretch = 1, lobe = radius * .2 } = {}) {
+  const rotation = random() * Math.PI * 2;
+  context.fillStyle = color;
+  context.save();
+  context.translate(x, y); context.rotate(rotation); context.scale(stretch, 1 / Math.sqrt(stretch));
+  const points = 26 + Math.floor(random() * 14);
+  const edge = [];
+  for (let i = 0; i < points; i++) {
+    const angle = (i / points) * Math.PI * 2 + (random() - .5) * .12;
+    const distance = radius - lobe * .2 + random() * lobe;
+    edge.push([Math.cos(angle) * distance, Math.sin(angle) * distance]);
+  }
+  context.beginPath();
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let start = mid(edge[points - 1], edge[0]);
+  context.moveTo(start[0], start[1]);
+  for (let i = 0; i < points; i++) { const next = mid(edge[i], edge[(i + 1) % points]); context.quadraticCurveTo(edge[i][0], edge[i][1], next[0], next[1]); }
+  context.fill();
+  for (let i = 0; i < spikes; i++) {
+    const angle = random() * Math.PI * 2;
+    const width = .035 + random() * .07;
+    const length = radius + spikeLength[0] + random() * (spikeLength[1] - spikeLength[0]);
+    const base = radius - Math.min(radius * .2, 40);
+    context.beginPath();
+    context.moveTo(Math.cos(angle - width * 2) * base, Math.sin(angle - width * 2) * base);
+    context.quadraticCurveTo(Math.cos(angle - width * .35) * (base + length) / 2, Math.sin(angle - width * .35) * (base + length) / 2, Math.cos(angle) * length, Math.sin(angle) * length);
+    context.quadraticCurveTo(Math.cos(angle + width * .35) * (base + length) / 2, Math.sin(angle + width * .35) * (base + length) / 2, Math.cos(angle + width * 2) * base, Math.sin(angle + width * 2) * base);
+    context.fill();
+    const tip = 2 + random() * Math.min(14, radius * .08);
+    context.beginPath(); context.arc(Math.cos(angle) * length, Math.sin(angle) * length, tip, 0, Math.PI * 2); context.fill();
+    if (random() > .35) {
+      const far = length + 8 + random() * 40;
+      context.beginPath(); context.arc(Math.cos(angle) * far, Math.sin(angle) * far, tip * (.35 + random() * .5), 0, Math.PI * 2); context.fill();
+    }
+  }
+  for (let i = 0; i < drops; i++) {
+    const angle = random() * Math.PI * 2;
+    const reach = random();
+    const distance = radius + lobe + dropRange[0] + reach * (dropRange[1] - dropRange[0]);
+    const size = (1 - reach * .75) * (1.5 + random() * 9);
+    context.beginPath();
+    context.ellipse(Math.cos(angle) * distance, Math.sin(angle) * distance, size * (1 + random() * 1.8), size, angle, 0, Math.PI * 2);
+    context.fill();
+  }
+  context.restore();
+  for (let i = 0; i < drips; i++) {
+    const offset = (random() - .5) * radius * 1.3;
+    const top = y + Math.sqrt(Math.max(0, radius * radius - offset * offset)) * .78;
+    const length = 30 + random() * radius * .9;
+    const width = 4 + random() * Math.min(16, radius * .09);
+    context.beginPath();
+    context.moveTo(x + offset - width / 2, top - 10);
+    context.lineTo(x + offset - width / 2, top + length);
+    context.arc(x + offset, top + length, width / 2, Math.PI, 0, true);
+    context.lineTo(x + offset + width / 2, top - 10);
+    context.fill();
+    context.beginPath(); context.arc(x + offset, top + length + width * .2, width * .72, 0, Math.PI * 2); context.fill();
+  }
+}
+
+function PaintSplash() {
   const canvas = useRef(null);
 
   useEffect(() => {
@@ -45,29 +109,58 @@ function Stars() {
     if (!element) return;
     const context = element.getContext('2d');
     if (!context) return;
-    let seed = 7127;
+    let seed = 1077;
     const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-    function draw() {
+    let lastWidth = 0;
+    function draw(force) {
       const width = window.innerWidth, height = window.innerHeight;
+      if (width < 200 || height < 200) return;
+      if (!force && width === lastWidth && Math.abs(height - element.clientHeight) < 2) return;
+      lastWidth = width;
       const scale = Math.min(window.devicePixelRatio || 1, 2);
       element.width = width * scale; element.height = height * scale;
       context.setTransform(scale, 0, 0, scale, 0, 0);
-      context.clearRect(0, 0, width, height);
-      seed = 7127;
-      const count = Math.min(210, Math.max(65, Math.round(width * height / 6500)));
-      for (let i = 0; i < count; i++) {
-        const x = random() * width, y = random() * height;
-        const radius = random() * .9 + .4, opacity = random() * .4 + .2;
-        const color = random() > .4 ? '194, 27, 240' : '120, 20, 160';
-        context.beginPath(); context.arc(x, y, radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(${color}, ${opacity})`; context.fill();
+      seed = 1077;
+      const mobile = width < 760;
+      const half = mobile ? width / 2 - 26 : Math.min(width / 2 - 80, 575);
+      const margin = width / 2 - half;
+
+      context.fillStyle = PURPLE; context.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < (mobile ? 3 : 7); i++) {
+        const left = random() > .5;
+        const x = left ? random() * margin * 1.1 : width - random() * margin * 1.1;
+        splat(context, random, x, random() * height, 12 + random() * (mobile ? 18 : 46), INK, { spikes: 7, spikeLength: [10, 70], drops: 12, dropRange: [8, 120], drips: 1 });
+      }
+
+      const core = half / .94;
+      const rows = Math.ceil(height / (core * .7)) + 2;
+      const step = height / (rows - 2);
+      for (let i = 0; i < rows; i++) {
+        splat(context, random, width / 2, -step / 2 + i * step, core, PAINT, { lobe: mobile ? 14 : 46, spikes: mobile ? 11 : 16, spikeLength: [mobile ? 6 : 24, mobile ? 30 : 150], drops: mobile ? 10 : 30, dropRange: [6, mobile ? 30 : 170], drips: 0 });
+      }
+
+      for (let i = 0; i < (mobile ? 4 : 14); i++) {
+        const left = random() > .5;
+        const x = left ? random() * margin * .85 : width - random() * margin * .85;
+        const size = mobile ? 5 + random() * 9 : 8 + random() * 34;
+        splat(context, random, x, random() * height, size, PAINT, { lobe: size * .35, spikes: 8, spikeLength: [6, mobile ? 26 : 90], drops: 16, dropRange: [6, mobile ? 30 : 120], drips: mobile ? 0 : 1, stretch: 1 + random() * 1.6 });
+      }
+
+      context.fillStyle = INK;
+      for (let i = 0; i < (mobile ? 40 : 160); i++) {
+        const left = random() > .5;
+        const x = left ? random() * margin * 1.15 : width - random() * margin * 1.15;
+        const size = random() * random() * 3.2 + .5;
+        context.beginPath(); context.arc(x, random() * height, size, 0, Math.PI * 2); context.fill();
       }
     }
-    draw(); window.addEventListener('resize', draw);
-    return () => window.removeEventListener('resize', draw);
+    const redraw = () => draw(false);
+    draw(true); window.addEventListener('resize', redraw);
+    return () => window.removeEventListener('resize', redraw);
   }, []);
 
-  return <canvas ref={canvas} className="star-field" aria-hidden="true"/>;
+  return <canvas ref={canvas} className="paint-field" aria-hidden="true"/>;
 }
 
 function pageFromLocation() {
@@ -267,7 +360,7 @@ export default function App() {
   const lineCount = value => value.trim() ? value.trimEnd().split('\n').length : 0;
   const cleanFilename = filename ? filename.replace(/\.obfuscated(?=\.|$)/i, '').replace(/\.(lua|luau|txt)$/i, '') + '.clean.lua' : 'clean.lua';
   return <div className="app-shell">
-    <Stars/>
+    <PaintSplash/>
     <header className="site-header">
       <nav className="header-inner" aria-label="Main navigation">
         <a className="logo-link" href="/" onClick={event => follow(event, '/')} aria-label="tungvctung home"><Logo/></a>
