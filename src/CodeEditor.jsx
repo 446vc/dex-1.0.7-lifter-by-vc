@@ -7,29 +7,29 @@ import { lua } from '@codemirror/legacy-modes/mode/lua';
 import { tags } from '@lezer/highlight';
 
 const colors = HighlightStyle.define([
-  { tag: tags.keyword, color: '#ffd6fb' },
-  { tag: [tags.string, tags.special(tags.string)], color: '#f282ff' },
-  { tag: [tags.comment, tags.lineComment, tags.blockComment], color: '#c9a0dc' },
-  { tag: [tags.number, tags.bool, tags.null], color: '#e4a8ff' },
-  { tag: [tags.function(tags.variableName), tags.function(tags.propertyName)], color: '#ffd6fb' },
-  { tag: [tags.operator, tags.punctuation], color: '#caa8dc' },
-  { tag: tags.variableName, color: '#f1ddfb' },
+  { tag: tags.keyword, color: '#b30fe6', fontWeight: '600' },
+  { tag: [tags.string, tags.special(tags.string)], color: '#8a0fb0' },
+  { tag: [tags.comment, tags.lineComment, tags.blockComment], color: '#7a6382' },
+  { tag: [tags.number, tags.bool, tags.null], color: '#9d0cd0' },
+  { tag: [tags.function(tags.variableName), tags.function(tags.propertyName)], color: '#140a18', fontWeight: '600' },
+  { tag: [tags.operator, tags.punctuation], color: '#5e4566' },
+  { tag: tags.variableName, color: '#140a18' },
 ]);
 const theme = EditorView.theme({
-  '&': { backgroundColor: '#3a1050', color: '#f1ddfb', height: '100%', fontSize: '13px' },
+  '&': { backgroundColor: '#ffffff', color: '#140a18', height: '100%', fontSize: '13px' },
   '.cm-scroller': { fontFamily: '"JetBrains Mono", monospace', lineHeight: '1.75', overflow: 'auto' },
-  '.cm-content': { padding: '17px 0 22px', caretColor: '#ff9cf6' },
+  '.cm-content': { padding: '17px 0 22px', caretColor: '#c21bf0' },
   '.cm-line': { padding: '0 19px 0 11px' },
-  '.cm-gutters': { backgroundColor: '#3a1050', color: '#c9a0dc', border: 'none', padding: '17px 0 22px', minWidth: '46px' },
+  '.cm-gutters': { backgroundColor: '#ffffff', color: '#7a6382', border: 'none', padding: '17px 0 22px', minWidth: '46px' },
   '.cm-lineNumbers .cm-gutterElement': { padding: '0 10px 0 12px', minWidth: '30px' },
-  '.cm-activeLine': { backgroundColor: '#4a1766' },
-  '.cm-activeLineGutter': { backgroundColor: '#3a1050', color: '#f282ff' },
-  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: '#8a35b3 !important' },
-  '.cm-placeholder': { color: '#c9a0dc', fontStyle: 'normal' },
+  '.cm-activeLine': { backgroundColor: '#fbf0ff' },
+  '.cm-activeLineGutter': { backgroundColor: '#ffffff', color: '#b30fe6' },
+  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: '#f0c8ff !important' },
+  '.cm-placeholder': { color: '#7a6382', fontStyle: 'normal' },
   '&.cm-focused': { outline: 'none' },
-  '.cm-cursor': { borderLeftColor: '#ff9cf6' },
-  '.cm-tooltip': { backgroundColor: '#5a1f7a', color: '#f1ddfb', border: '1px solid #a45ac8' },
-}, { dark: true });
+  '.cm-cursor': { borderLeftColor: '#c21bf0' },
+  '.cm-tooltip': { backgroundColor: '#ffffff', color: '#140a18', border: '1px solid #cf7cf0' },
+}, { dark: false });
 
 export default function CodeEditor({ value, onChange, readOnly = false, label, placeholderText = '' }) {
   const host = useRef(null);
