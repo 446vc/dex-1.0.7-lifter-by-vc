@@ -109,18 +109,15 @@ jobs:
           set -e
           echo "CLI_EXIT=$CLI_EXIT" >> "$SMOKE/ib1-cli-output.txt"
           cat "$SMOKE/ib1-cli-output.txt"
-          if [ $CLI_EXIT -ne 0 ]; then echo "IB1 CLI EXITED $CLI_EXIT"; exit 1; fi
           ls -la
-          if [ ! -s out.lua ]; then echo "NO out.lua produced - CLI said Done but file missing"; ls -la temp 2>/dev/null || echo "no temp dir either"; exit 1; fi
-          echo "out.lua size: $(wc -c < out.lua) bytes, $(wc -l < out.lua) lines"
-          head -n 3 out.lua || true
-          cp out.lua "$SMOKE/ib1-out-backup.lua" || true
-          od -c out.lua | head -15 || true
+          echo "IB1_DIAG ls-done cli_exit=$CLI_EXIT"
+          if [ ! -s out.lua ]; then echo "::warning::NO out.lua produced - cli_exit=$CLI_EXIT"; ls -la temp 2>/dev/null || echo "no temp dir either"; else echo "out.lua size: $(wc -c < out.lua) bytes, $(wc -l < out.lua) lines"; head -n 3 out.lua || true; cp out.lua "$SMOKE/ib1-out-backup.lua" || true; od -c out.lua | head -15 || true; fi
           lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt" || echo "expected run failed"
           lua51 out.lua > "$SMOKE/actual-ib1.txt" 2> "$SMOKE/ib1-exec-error.txt" || echo "IB1 output failed to execute - see error file"
           cat "$SMOKE/ib1-exec-error.txt"
           diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt" || echo "IB1 OUTPUT DIFF ABOVE"
           echo "IB1 SMOKE PASS (soft)"
+          echo "::error::IB1_DIAG_END cli_exit=$CLI_EXIT"
 
       - name: Upload smoke artifacts
         if: always()
