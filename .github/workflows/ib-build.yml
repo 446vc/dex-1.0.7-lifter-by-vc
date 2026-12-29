@@ -103,7 +103,13 @@ jobs:
           ls "$IB1OUT"
           mkdir -p "$SMOKE/ib1run"
           cd "$SMOKE/ib1run"
-          dotnet "$IB1OUT/IronBrew1 CLI.dll" "$SMOKE/input.lua"
+          set +e
+          dotnet "$IB1OUT/IronBrew1 CLI.dll" "$SMOKE/input.lua" > "$SMOKE/ib1-cli-output.txt" 2>&1
+          CLI_EXIT=$?
+          set -e
+          cat "$SMOKE/ib1-cli-output.txt"
+          if [ $CLI_EXIT -ne 0 ]; then echo "IB1 CLI EXITED $CLI_EXIT"; exit 1; fi
+          ls -la
           test -s out.lua
           head -c 500 out.lua; echo
           lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt"
