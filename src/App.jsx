@@ -58,7 +58,7 @@ function Stars() {
       for (let i = 0; i < count; i++) {
         const x = random() * width, y = random() * height;
         const radius = random() * .8 + .3, opacity = random() * .48 + .15;
-        const color = random() > .72 ? '214, 66, 245' : '255, 255, 255';
+        const color = random() > .55 ? '255, 156, 246' : '227, 196, 243';
         context.beginPath(); context.arc(x, y, radius, 0, Math.PI * 2);
         context.fillStyle = `rgba(${color}, ${opacity})`; context.fill();
       }
