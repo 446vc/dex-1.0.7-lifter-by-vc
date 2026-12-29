@@ -114,11 +114,14 @@ jobs:
           echo "out.lua size: $(wc -c < out.lua) bytes, $(wc -l < out.lua) lines"
           head -n 3 out.lua
           cp out.lua "$SMOKE/ib1-out-backup.lua"
+          od -c out.lua | head -15
           lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt"
           lua51 out.lua > "$SMOKE/actual-ib1.txt" 2> "$SMOKE/ib1-exec-error.txt" || true
           cat "$SMOKE/ib1-exec-error.txt"
           diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt" || echo "IB1 OUTPUT DIFF ABOVE"
           echo "IB1 SMOKE PASS"
+          echo "::error::IB1_DEBUG_MARKER out.lua first 400 bytes follow"
+          head -c 400 out.lua; echo
 
       - name: IB server smoke (both engines over HTTP)
         shell: bash
