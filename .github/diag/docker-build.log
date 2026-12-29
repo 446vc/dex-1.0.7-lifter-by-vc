@@ -1,250 +1,250 @@
-#10 4.258 Selecting previously unselected package cpp.
-#10 4.259 Preparing to unpack .../12-cpp_4%3a12.2.0-3_amd64.deb ...
-#10 4.260 Unpacking cpp (4:12.2.0-3) ...
-#10 4.272 Selecting previously unselected package libcc1-0:amd64.
-#10 4.274 Preparing to unpack .../13-libcc1-0_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.274 Unpacking libcc1-0:amd64 (12.2.0-14+deb12u1) ...
-#10 4.287 Selecting previously unselected package libgomp1:amd64.
-#10 4.288 Preparing to unpack .../14-libgomp1_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.289 Unpacking libgomp1:amd64 (12.2.0-14+deb12u1) ...
-#10 4.305 Selecting previously unselected package libitm1:amd64.
-#10 4.306 Preparing to unpack .../15-libitm1_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.307 Unpacking libitm1:amd64 (12.2.0-14+deb12u1) ...
-#10 4.318 Selecting previously unselected package libasan8:amd64.
-#10 4.320 Preparing to unpack .../16-libasan8_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.320 Unpacking libasan8:amd64 (12.2.0-14+deb12u1) ...
-#10 4.451 Selecting previously unselected package liblsan0:amd64.
-#10 4.452 Preparing to unpack .../17-liblsan0_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.453 Unpacking liblsan0:amd64 (12.2.0-14+deb12u1) ...
-#10 4.516 Selecting previously unselected package libtsan2:amd64.
-#10 4.517 Preparing to unpack .../18-libtsan2_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.518 Unpacking libtsan2:amd64 (12.2.0-14+deb12u1) ...
-#10 4.651 Selecting previously unselected package libubsan1:amd64.
-#10 4.653 Preparing to unpack .../19-libubsan1_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.653 Unpacking libubsan1:amd64 (12.2.0-14+deb12u1) ...
-#10 4.710 Selecting previously unselected package libquadmath0:amd64.
-#10 4.711 Preparing to unpack .../20-libquadmath0_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.712 Unpacking libquadmath0:amd64 (12.2.0-14+deb12u1) ...
-#10 4.729 Selecting previously unselected package libgcc-12-dev:amd64.
-#10 4.730 Preparing to unpack .../21-libgcc-12-dev_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.731 Unpacking libgcc-12-dev:amd64 (12.2.0-14+deb12u1) ...
-#10 4.859 Selecting previously unselected package gcc-12.
-#10 4.861 Preparing to unpack .../22-gcc-12_12.2.0-14+deb12u1_amd64.deb ...
-#10 4.861 Unpacking gcc-12 (12.2.0-14+deb12u1) ...
-#10 5.409 Selecting previously unselected package gcc.
-#10 5.411 Preparing to unpack .../23-gcc_4%3a12.2.0-3_amd64.deb ...
-#10 5.411 Unpacking gcc (4:12.2.0-3) ...
-#10 5.425 Selecting previously unselected package make.
-#10 5.426 Preparing to unpack .../24-make_4.3-4.1_amd64.deb ...
-#10 5.427 Unpacking make (4.3-4.1) ...
-#10 5.519 Selecting previously unselected package unzip.
-#10 5.520 Preparing to unpack .../25-unzip_6.0-28+deb12u1_amd64.deb ...
-#10 5.521 Unpacking unzip (6.0-28+deb12u1) ...
-#10 5.735 Setting up unzip (6.0-28+deb12u1) ...
-#10 5.739 Setting up binutils-common:amd64 (2.40-2) ...
-#10 5.741 Setting up libctf-nobfd0:amd64 (2.40-2) ...
-#10 5.742 Setting up libgomp1:amd64 (12.2.0-14+deb12u1) ...
-#10 5.762 Setting up libjansson4:amd64 (2.14-2) ...
-#10 5.764 Setting up make (4.3-4.1) ...
-#10 5.766 Setting up libmpfr6:amd64 (4.2.0-1) ...
-#10 5.767 Setting up libquadmath0:amd64 (12.2.0-14+deb12u1) ...
-#10 5.769 Setting up libmpc3:amd64 (1.3.1-1) ...
-#10 5.770 Setting up libubsan1:amd64 (12.2.0-14+deb12u1) ...
-#10 5.772 Setting up libasan8:amd64 (12.2.0-14+deb12u1) ...
-#10 5.773 Setting up libtsan2:amd64 (12.2.0-14+deb12u1) ...
-#10 5.775 Setting up libbinutils:amd64 (2.40-2) ...
-#10 5.776 Setting up libisl23:amd64 (0.25-1.1) ...
-#10 5.778 Setting up libcc1-0:amd64 (12.2.0-14+deb12u1) ...
-#10 5.779 Setting up liblsan0:amd64 (12.2.0-14+deb12u1) ...
-#10 5.781 Setting up libitm1:amd64 (12.2.0-14+deb12u1) ...
-#10 5.782 Setting up libctf0:amd64 (2.40-2) ...
-#10 5.784 Setting up cpp-12 (12.2.0-14+deb12u1) ...
-#10 5.785 Setting up libgprofng0:amd64 (2.40-2) ...
-#10 5.787 Setting up libgcc-12-dev:amd64 (12.2.0-14+deb12u1) ...
-#10 5.788 Setting up cpp (4:12.2.0-3) ...
-#10 5.792 Setting up binutils-x86-64-linux-gnu (2.40-2) ...
-#10 5.795 Setting up binutils (2.40-2) ...
-#10 5.796 Setting up gcc-12 (12.2.0-14+deb12u1) ...
-#10 5.798 Setting up gcc (4:12.2.0-3) ...
-#10 5.804 Processing triggers for libc-bin (2.36-9+deb12u14) ...
-#10 DONE 6.6s
+#10 4.961 Unpacking libgomp1:amd64 (12.2.0-14+deb12u1) ...
+#10 4.976 Selecting previously unselected package libitm1:amd64.
+#10 4.977 Preparing to unpack .../15-libitm1_12.2.0-14+deb12u1_amd64.deb ...
+#10 4.977 Unpacking libitm1:amd64 (12.2.0-14+deb12u1) ...
+#10 4.988 Selecting previously unselected package libasan8:amd64.
+#10 4.988 Preparing to unpack .../16-libasan8_12.2.0-14+deb12u1_amd64.deb ...
+#10 4.989 Unpacking libasan8:amd64 (12.2.0-14+deb12u1) ...
+#10 5.105 Selecting previously unselected package liblsan0:amd64.
+#10 5.107 Preparing to unpack .../17-liblsan0_12.2.0-14+deb12u1_amd64.deb ...
+#10 5.107 Unpacking liblsan0:amd64 (12.2.0-14+deb12u1) ...
+#10 5.162 Selecting previously unselected package libtsan2:amd64.
+#10 5.163 Preparing to unpack .../18-libtsan2_12.2.0-14+deb12u1_amd64.deb ...
+#10 5.164 Unpacking libtsan2:amd64 (12.2.0-14+deb12u1) ...
+#10 5.296 Selecting previously unselected package libubsan1:amd64.
+#10 5.297 Preparing to unpack .../19-libubsan1_12.2.0-14+deb12u1_amd64.deb ...
+#10 5.298 Unpacking libubsan1:amd64 (12.2.0-14+deb12u1) ...
+#10 5.348 Selecting previously unselected package libquadmath0:amd64.
+#10 5.349 Preparing to unpack .../20-libquadmath0_12.2.0-14+deb12u1_amd64.deb ...
+#10 5.350 Unpacking libquadmath0:amd64 (12.2.0-14+deb12u1) ...
+#10 5.366 Selecting previously unselected package libgcc-12-dev:amd64.
+#10 5.367 Preparing to unpack .../21-libgcc-12-dev_12.2.0-14+deb12u1_amd64.deb ...
+#10 5.367 Unpacking libgcc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#10 5.484 Selecting previously unselected package gcc-12.
+#10 5.486 Preparing to unpack .../22-gcc-12_12.2.0-14+deb12u1_amd64.deb ...
+#10 5.486 Unpacking gcc-12 (12.2.0-14+deb12u1) ...
+#10 5.956 Selecting previously unselected package gcc.
+#10 5.957 Preparing to unpack .../23-gcc_4%3a12.2.0-3_amd64.deb ...
+#10 5.957 Unpacking gcc (4:12.2.0-3) ...
+#10 5.990 Selecting previously unselected package libc-dev-bin.
+#10 5.991 Preparing to unpack .../24-libc-dev-bin_2.36-9+deb12u15_amd64.deb ...
+#10 5.992 Unpacking libc-dev-bin (2.36-9+deb12u15) ...
+#10 6.004 Selecting previously unselected package linux-libc-dev:amd64.
+#10 6.005 Preparing to unpack .../25-linux-libc-dev_6.1.195-1_amd64.deb ...
+#10 6.005 Unpacking linux-libc-dev:amd64 (6.1.195-1) ...
+#10 6.133 Selecting previously unselected package libcrypt-dev:amd64.
+#10 6.134 Preparing to unpack .../26-libcrypt-dev_1%3a4.4.33-2_amd64.deb ...
+#10 6.138 Unpacking libcrypt-dev:amd64 (1:4.4.33-2) ...
+#10 6.154 Selecting previously unselected package libtirpc-common.
+#10 6.155 Preparing to unpack .../27-libtirpc-common_1.3.3+ds-1_all.deb ...
+#10 6.156 Unpacking libtirpc-common (1.3.3+ds-1) ...
+#10 6.167 Selecting previously unselected package libtirpc3:amd64.
+#10 6.168 Preparing to unpack .../28-libtirpc3_1.3.3+ds-1_amd64.deb ...
+#10 6.168 Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
+#10 6.182 Selecting previously unselected package libnsl2:amd64.
+#10 6.183 Preparing to unpack .../29-libnsl2_1.3.0-2_amd64.deb ...
+#10 6.184 Unpacking libnsl2:amd64 (1.3.0-2) ...
+#10 6.214 Selecting previously unselected package libtirpc-dev:amd64.
+#10 6.215 Preparing to unpack .../30-libtirpc-dev_1.3.3+ds-1_amd64.deb ...
+#10 6.215 Unpacking libtirpc-dev:amd64 (1.3.3+ds-1) ...
+#10 6.234 Selecting previously unselected package libnsl-dev:amd64.
+#10 6.235 Preparing to unpack .../31-libnsl-dev_1.3.0-2_amd64.deb ...
+#10 6.235 Unpacking libnsl-dev:amd64 (1.3.0-2) ...
+#10 6.248 Selecting previously unselected package rpcsvc-proto.
+#10 6.249 Preparing to unpack .../32-rpcsvc-proto_1.4.3-1_amd64.deb ...
+#10 6.250 Unpacking rpcsvc-proto (1.4.3-1) ...
+#10 6.264 Selecting previously unselected package libc6-dev:amd64.
+#10 6.265 Preparing to unpack .../33-libc6-dev_2.36-9+deb12u15_amd64.deb ...
+#10 6.266 Unpacking libc6-dev:amd64 (2.36-9+deb12u15) ...
+#10 6.387 Selecting previously unselected package make.
+#10 6.388 Preparing to unpack .../34-make_4.3-4.1_amd64.deb ...
+#10 6.389 Unpacking make (4.3-4.1) ...
+#10 6.417 Selecting previously unselected package unzip.
+#10 6.418 Preparing to unpack .../35-unzip_6.0-28+deb12u1_amd64.deb ...
+#10 6.419 Unpacking unzip (6.0-28+deb12u1) ...
+#10 6.473 Setting up libtirpc-common (1.3.3+ds-1) ...
+#10 6.476 Setting up unzip (6.0-28+deb12u1) ...
+#10 6.479 Setting up binutils-common:amd64 (2.40-2) ...
+#10 6.481 Setting up linux-libc-dev:amd64 (6.1.195-1) ...
+#10 6.483 Setting up libctf-nobfd0:amd64 (2.40-2) ...
+#10 6.485 Setting up libgomp1:amd64 (12.2.0-14+deb12u1) ...
+#10 6.500 Setting up libjansson4:amd64 (2.14-2) ...
+#10 6.502 Setting up rpcsvc-proto (1.4.3-1) ...
+#10 6.504 Setting up make (4.3-4.1) ...
+#10 6.505 Setting up libmpfr6:amd64 (4.2.0-1) ...
+#10 6.507 Setting up libquadmath0:amd64 (12.2.0-14+deb12u1) ...
+#10 6.509 Setting up libmpc3:amd64 (1.3.1-1) ...
+#10 6.510 Setting up libubsan1:amd64 (12.2.0-14+deb12u1) ...
+#10 6.512 Setting up libcrypt-dev:amd64 (1:4.4.33-2) ...
+#10 6.516 Setting up libasan8:amd64 (12.2.0-14+deb12u1) ...
+#10 6.518 Setting up libtsan2:amd64 (12.2.0-14+deb12u1) ...
+#10 6.520 Setting up libbinutils:amd64 (2.40-2) ...
+#10 6.521 Setting up libisl23:amd64 (0.25-1.1) ...
+#10 6.523 Setting up libc-dev-bin (2.36-9+deb12u15) ...
+#10 6.524 Setting up libcc1-0:amd64 (12.2.0-14+deb12u1) ...
+#10 6.526 Setting up liblsan0:amd64 (12.2.0-14+deb12u1) ...
+#10 6.528 Setting up libitm1:amd64 (12.2.0-14+deb12u1) ...
+#10 6.529 Setting up libctf0:amd64 (2.40-2) ...
+#10 6.531 Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
+#10 6.533 Setting up cpp-12 (12.2.0-14+deb12u1) ...
+#10 6.534 Setting up libgprofng0:amd64 (2.40-2) ...
+#10 6.536 Setting up libtirpc-dev:amd64 (1.3.3+ds-1) ...
+#10 6.538 Setting up libgcc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#10 6.540 Setting up cpp (4:12.2.0-3) ...
+#10 6.543 Setting up libnsl2:amd64 (1.3.0-2) ...
+#10 6.545 Setting up binutils-x86-64-linux-gnu (2.40-2) ...
+#10 6.547 Setting up binutils (2.40-2) ...
+#10 6.548 Setting up gcc-12 (12.2.0-14+deb12u1) ...
+#10 6.550 Setting up libnsl-dev:amd64 (1.3.0-2) ...
+#10 6.552 Setting up libc6-dev:amd64 (2.36-9+deb12u15) ...
+#10 6.553 Setting up gcc (4:12.2.0-3) ...
+#10 6.559 Processing triggers for libc-bin (2.36-9+deb12u15) ...
+#10 DONE 7.6s
 
 #11 [build 4/9] RUN wget -q https://www.lua.org/ftp/lua-5.1.5.tar.gz -O /tmp/lua.tar.gz  && mkdir -p /tmp/lua-src  && tar xzf /tmp/lua.tar.gz -C /tmp/lua-src --strip-components=1   && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src/src      $(ls /tmp/lua-src/src/*.c | grep -vE '/(lua|luac|print)\.c$')       -o /tmp/LuaCompiler-O.so -lm -ldl  && test -s /tmp/LuaCompiler-O.so
-#11 1.678 /tmp/lua-src/src/lapi.c:8:10: fatal error: assert.h: No such file or directory
-#11 1.678     8 | #include <assert.h>
-#11 1.678       |          ^~~~~~~~~~
-#11 1.678 compilation terminated.
-#11 1.683 /tmp/lua-src/src/lauxlib.c:8:10: fatal error: ctype.h: No such file or directory
-#11 1.683     8 | #include <ctype.h>
-#11 1.683       |          ^~~~~~~~~
-#11 1.683 compilation terminated.
-#11 1.687 /tmp/lua-src/src/lbaselib.c:9:10: fatal error: ctype.h: No such file or directory
-#11 1.687     9 | #include <ctype.h>
-#11 1.687       |          ^~~~~~~~~
-#11 1.687 compilation terminated.
-#11 1.692 /tmp/lua-src/src/lcode.c:8:10: fatal error: stdlib.h: No such file or directory
-#11 1.692     8 | #include <stdlib.h>
-#11 1.692       |          ^~~~~~~~~~
-#11 1.692 compilation terminated.
-#11 1.696 /tmp/lua-src/src/ldblib.c:8:10: fatal error: stdio.h: No such file or directory
-#11 1.696     8 | #include <stdio.h>
-#11 1.696       |          ^~~~~~~~~
-#11 1.696 compilation terminated.
-#11 1.701 /tmp/lua-src/src/ldebug.c:10:10: fatal error: string.h: No such file or directory
-#11 1.701    10 | #include <string.h>
-#11 1.701       |          ^~~~~~~~~~
-#11 1.701 compilation terminated.
-#11 1.705 /tmp/lua-src/src/ldo.c:8:10: fatal error: setjmp.h: No such file or directory
-#11 1.705     8 | #include <setjmp.h>
-#11 1.705       |          ^~~~~~~~~~
-#11 1.705 compilation terminated.
-#11 1.710 In file included from /usr/lib/gcc/x86_64-linux-gnu/12/include/syslimits.h:7,
-#11 1.710                  from /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:34,
-#11 1.710                  from /tmp/lua-src/src/luaconf.h:11,
-#11 1.710                  from /tmp/lua-src/src/lua.h:16,
-#11 1.710                  from /tmp/lua-src/src/ldump.c:12:
-#11 1.710 /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:203:15: fatal error: limits.h: No such file or directory
-#11 1.710   203 | #include_next <limits.h>                /* recurse down to the real one */
-#11 1.710       |               ^~~~~~~~~~
-#11 1.710 compilation terminated.
-#11 1.715 In file included from /usr/lib/gcc/x86_64-linux-gnu/12/include/syslimits.h:7,
-#11 1.715                  from /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:34,
-#11 1.715                  from /tmp/lua-src/src/luaconf.h:11,
-#11 1.715                  from /tmp/lua-src/src/lua.h:16,
-#11 1.715                  from /tmp/lua-src/src/lfunc.c:13:
-#11 1.715 /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:203:15: fatal error: limits.h: No such file or directory
-#11 1.715   203 | #include_next <limits.h>                /* recurse down to the real one */
-#11 1.715       |               ^~~~~~~~~~
-#11 1.715 compilation terminated.
-#11 1.719 /tmp/lua-src/src/lgc.c:7:10: fatal error: string.h: No such file or directory
-#11 1.719     7 | #include <string.h>
-#11 1.719       |          ^~~~~~~~~~
-#11 1.719 compilation terminated.
-#11 1.724 In file included from /usr/lib/gcc/x86_64-linux-gnu/12/include/syslimits.h:7,
-#11 1.724                  from /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:34,
-#11 1.724                  from /tmp/lua-src/src/luaconf.h:11,
-#11 1.724                  from /tmp/lua-src/src/lua.h:16,
-#11 1.724                  from /tmp/lua-src/src/linit.c:11:
-#11 1.724 /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:203:15: fatal error: limits.h: No such file or directory
-#11 1.724   203 | #include_next <limits.h>                /* recurse down to the real one */
-#11 1.724       |               ^~~~~~~~~~
-#11 1.724 compilation terminated.
-#11 1.729 /tmp/lua-src/src/liolib.c:8:10: fatal error: errno.h: No such file or directory
-#11 1.729     8 | #include <errno.h>
-#11 1.729       |          ^~~~~~~~~
-#11 1.729 compilation terminated.
-#11 1.733 /tmp/lua-src/src/llex.c:8:10: fatal error: ctype.h: No such file or directory
-#11 1.733     8 | #include <ctype.h>
-#11 1.733       |          ^~~~~~~~~
-#11 1.733 compilation terminated.
-#11 1.738 /tmp/lua-src/src/lmathlib.c:8:10: fatal error: stdlib.h: No such file or directory
-#11 1.738     8 | #include <stdlib.h>
-#11 1.738       |          ^~~~~~~~~~
-#11 1.738 compilation terminated.
-#11 1.742 In file included from /usr/lib/gcc/x86_64-linux-gnu/12/include/syslimits.h:7,
-#11 1.742                  from /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:34,
-#11 1.742                  from /tmp/lua-src/src/luaconf.h:11,
-#11 1.742                  from /tmp/lua-src/src/lua.h:16,
-#11 1.742                  from /tmp/lua-src/src/lmem.c:13:
-#11 1.742 /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:203:15: fatal error: limits.h: No such file or directory
-#11 1.742   203 | #include_next <limits.h>                /* recurse down to the real one */
-#11 1.742       |               ^~~~~~~~~~
-#11 1.742 compilation terminated.
-#11 1.747 /tmp/lua-src/src/loadlib.c:12:10: fatal error: stdlib.h: No such file or directory
-#11 1.747    12 | #include <stdlib.h>
-#11 1.747       |          ^~~~~~~~~~
-#11 1.747 compilation terminated.
-#11 1.751 /tmp/lua-src/src/lobject.c:7:10: fatal error: ctype.h: No such file or directory
-#11 1.751     7 | #include <ctype.h>
-#11 1.751       |          ^~~~~~~~~
-#11 1.751 compilation terminated.
-#11 1.756 In file included from /usr/lib/gcc/x86_64-linux-gnu/12/include/syslimits.h:7,
-#11 1.756                  from /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:34,
-#11 1.756                  from /tmp/lua-src/src/llimits.h:11,
-#11 1.756                  from /tmp/lua-src/src/lopcodes.h:10,
-#11 1.756                  from /tmp/lua-src/src/lopcodes.c:11:
-#11 1.756 /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:203:15: fatal error: limits.h: No such file or directory
-#11 1.756   203 | #include_next <limits.h>                /* recurse down to the real one */
-#11 1.756       |               ^~~~~~~~~~
-#11 1.756 compilation terminated.
-#11 1.760 /tmp/lua-src/src/loslib.c:8:10: fatal error: errno.h: No such file or directory
-#11 1.760     8 | #include <errno.h>
-#11 1.760       |          ^~~~~~~~~
-#11 1.760 compilation terminated.
-#11 1.765 /tmp/lua-src/src/lparser.c:8:10: fatal error: string.h: No such file or directory
-#11 1.765     8 | #include <string.h>
-#11 1.765       |          ^~~~~~~~~~
-#11 1.765 compilation terminated.
-#11 1.770 In file included from /usr/lib/gcc/x86_64-linux-gnu/12/include/syslimits.h:7,
-#11 1.770                  from /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:34,
-#11 1.770                  from /tmp/lua-src/src/luaconf.h:11,
-#11 1.770                  from /tmp/lua-src/src/lua.h:16,
-#11 1.770                  from /tmp/lua-src/src/lstate.c:13:
-#11 1.770 /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:203:15: fatal error: limits.h: No such file or directory
-#11 1.770   203 | #include_next <limits.h>                /* recurse down to the real one */
-#11 1.770       |               ^~~~~~~~~~
-#11 1.770 compilation terminated.
-#11 1.774 /tmp/lua-src/src/lstring.c:8:10: fatal error: string.h: No such file or directory
-#11 1.774     8 | #include <string.h>
-#11 1.774       |          ^~~~~~~~~~
-#11 1.774 compilation terminated.
-#11 1.778 /tmp/lua-src/src/lstrlib.c:8:10: fatal error: ctype.h: No such file or directory
-#11 1.778     8 | #include <ctype.h>
-#11 1.778       |          ^~~~~~~~~
-#11 1.778 compilation terminated.
-#11 1.783 /tmp/lua-src/src/ltable.c:21:10: fatal error: math.h: No such file or directory
-#11 1.783    21 | #include <math.h>
-#11 1.783       |          ^~~~~~~~
-#11 1.783 compilation terminated.
-#11 1.788 In file included from /usr/lib/gcc/x86_64-linux-gnu/12/include/syslimits.h:7,
-#11 1.788                  from /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:34,
-#11 1.788                  from /tmp/lua-src/src/luaconf.h:11,
-#11 1.788                  from /tmp/lua-src/src/lua.h:16,
-#11 1.788                  from /tmp/lua-src/src/ltablib.c:13:
-#11 1.788 /usr/lib/gcc/x86_64-linux-gnu/12/include/limits.h:203:15: fatal error: limits.h: No such file or directory
-#11 1.788   203 | #include_next <limits.h>                /* recurse down to the real one */
-#11 1.788       |               ^~~~~~~~~~
-#11 1.788 compilation terminated.
-#11 1.792 /tmp/lua-src/src/ltm.c:8:10: fatal error: string.h: No such file or directory
-#11 1.792     8 | #include <string.h>
-#11 1.792       |          ^~~~~~~~~~
-#11 1.792 compilation terminated.
-#11 1.797 /tmp/lua-src/src/lundump.c:7:10: fatal error: string.h: No such file or directory
-#11 1.797     7 | #include <string.h>
-#11 1.797       |          ^~~~~~~~~~
-#11 1.797 compilation terminated.
-#11 1.801 /tmp/lua-src/src/lvm.c:8:10: fatal error: stdio.h: No such file or directory
-#11 1.801     8 | #include <stdio.h>
-#11 1.801       |          ^~~~~~~~~
-#11 1.801 compilation terminated.
-#11 1.805 /tmp/lua-src/src/lzio.c:8:10: fatal error: string.h: No such file or directory
-#11 1.805     8 | #include <string.h>
-#11 1.805       |          ^~~~~~~~~~
-#11 1.805 compilation terminated.
-#11 ERROR: process "/bin/sh -c wget -q https://www.lua.org/ftp/lua-5.1.5.tar.gz -O /tmp/lua.tar.gz  && mkdir -p /tmp/lua-src  && tar xzf /tmp/lua.tar.gz -C /tmp/lua-src --strip-components=1   && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src/src      $(ls /tmp/lua-src/src/*.c | grep -vE '/(lua|luac|print)\\.c$')       -o /tmp/LuaCompiler-O.so -lm -ldl  && test -s /tmp/LuaCompiler-O.so" did not complete successfully: exit code: 1
-------
- > [build 4/9] RUN wget -q https://www.lua.org/ftp/lua-5.1.5.tar.gz -O /tmp/lua.tar.gz  && mkdir -p /tmp/lua-src  && tar xzf /tmp/lua.tar.gz -C /tmp/lua-src --strip-components=1   && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src/src      $(ls /tmp/lua-src/src/*.c | grep -vE '/(lua|luac|print)\.c$')       -o /tmp/LuaCompiler-O.so -lm -ldl  && test -s /tmp/LuaCompiler-O.so:
-1.797       |          ^~~~~~~~~~
-1.797 compilation terminated.
-1.801 /tmp/lua-src/src/lvm.c:8:10: fatal error: stdio.h: No such file or directory
-1.801     8 | #include <stdio.h>
-1.801       |          ^~~~~~~~~
-1.801 compilation terminated.
-1.805 /tmp/lua-src/src/lzio.c:8:10: fatal error: string.h: No such file or directory
-1.805     8 | #include <string.h>
-1.805       |          ^~~~~~~~~~
-1.805 compilation terminated.
-------
-Dockerfile:14
---------------------
-  13 |     # lua/lua git tags only go to 5.1.1, whose codegen differs.
-  14 | >>> RUN wget -q https://www.lua.org/ftp/lua-5.1.5.tar.gz -O /tmp/lua.tar.gz \
-  15 | >>>  && mkdir -p /tmp/lua-src \
-  16 | >>>  && tar xzf /tmp/lua.tar.gz -C /tmp/lua-src --strip-components=1 \
-  17 | >>>   && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src/src \
-  18 | >>>      $(ls /tmp/lua-src/src/*.c | grep -vE '/(lua|luac|print)\.c$') \
-  19 | >>>       -o /tmp/LuaCompiler-O.so -lm -ldl \
-  20 | >>>  && test -s /tmp/LuaCompiler-O.so
-  21 |     
---------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c wget -q https://www.lua.org/ftp/lua-5.1.5.tar.gz -O /tmp/lua.tar.gz  && mkdir -p /tmp/lua-src  && tar xzf /tmp/lua.tar.gz -C /tmp/lua-src --strip-components=1   && gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I/tmp/lua-src/src      $(ls /tmp/lua-src/src/*.c | grep -vE '/(lua|luac|print)\\.c$')       -o /tmp/LuaCompiler-O.so -lm -ldl  && test -s /tmp/LuaCompiler-O.so" did not complete successfully: exit code: 1
+#11 DONE 4.5s
+
+#12 [build 5/9] RUN wget -q https://github.com/seaofvoices/darklua/releases/download/v0.19.0/darklua-linux-x86_64.zip -O /tmp/darklua.zip  && unzip -q /tmp/darklua.zip -d /tmp/darklua  && find /tmp/darklua -type f -name darklua -exec install -m 755 {} /usr/local/bin/darklua ;  && darklua --version
+#12 0.330 darklua 0.19.0
+#12 DONE 0.5s
+
+#13 [build 6/9] RUN wget -q https://github.com/luau-lang/luau/releases/download/0.685/luau-ubuntu.zip -O /tmp/luau.zip  && unzip -q /tmp/luau.zip -d /tmp/luau
+#13 DONE 0.5s
+
+#14 [build 7/9] COPY obfuscator /src/obfuscator
+#14 DONE 0.6s
+
+#15 [build 8/9] RUN dotnet publish obfuscator/server/Tungvctung.IbServer/Tungvctung.IbServer.csproj       -c Release -r linux-x64 --self-contained true -o /out/app
+#15 0.465   Determining projects to restore...
+#15 2.154   Restored /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj (in 1.41 sec).
+#15 2.154   Restored /src/obfuscator/server/Tungvctung.IbServer/Tungvctung.IbServer.csproj (in 1.41 sec).
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Compiler.cs(58,13): warning CS0219: The variable 'multRet' is assigned but its value is never used [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Compiler.cs(527,13): warning CS0168: The variable 'pos' is declared but never used [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Compiler.cs(528,13): warning CS0168: The variable 'jump' is declared but never used [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Compiler.cs(829,13): warning CS0219: The variable 'consecutive' is assigned but its value is never used [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Compiler.cs(863,35): warning CS8602: Dereference of a possibly null reference. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Helpers/CompilerHelpers.cs(103,18): warning CS8618: Non-nullable field 'SelfLocal' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Helpers/CompilerHelpers.cs(105,19): warning CS8618: Non-nullable field 'Semantics' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Helpers/CompilerHelpers.cs(106,29): warning CS8618: Non-nullable field 'Functions' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Builder.cs(146,31): warning CS8631: The type 'Loretta.CodeAnalysis.SyntaxNode?' cannot be used as type parameter 'TNode' in the generic type or method 'SyntaxNodeExtensions.NormalizeWhitespace<TNode>(TNode, string, string, bool)'. Nullability of type argument 'Loretta.CodeAnalysis.SyntaxNode?' doesn't match constraint type 'Loretta.CodeAnalysis.SyntaxNode'. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Builder.cs(31,26): warning CS8618: Non-nullable field 'CurrentPrototype' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Builder.cs(32,28): warning CS8618: Non-nullable field 'CurrentInstruction' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Builder.cs(34,19): warning CS8618: Non-nullable field 'Semantics' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Builder.cs(36,19): warning CS8618: Non-nullable field 'CurrentScope' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/Builders/Free/Building/Virtual.cs(39,12): warning CS8618: Non-nullable field '_statements' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscation.cs(135,13): warning CS8602: Dereference of a possibly null reference. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/Builders/Free/Building/BinarySearchTreeBuilder.cs(21,58): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern '4' is not covered. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/Builders/Free/Building/BinarySearchTreeBuilder.cs(53,58): warning CS8509: The switch expression does not handle all possible values of its input type (it is not exhaustive). For example, the pattern '2' is not covered. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/IR/Constants.cs(13,16): warning CS8618: Non-nullable field 'Value' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/MinAst.cs(33,12): warning CS8618: Non-nullable field 'Statement' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/IR/Module.cs(20,12): warning CS8618: Non-nullable field 'InitialPrototype' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/Modulizer.cs(218,16): warning CS8603: Possible null reference return. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/IR/Statements/ElseStatement.cs(16,12): warning CS8618: Non-nullable field 'ConnectedIfStatement' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/IR/Statements/ElseIfStatement.cs(16,12): warning CS8618: Non-nullable field 'ConnectedIfStatement' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/Modulizer.cs(360,39): warning CS8600: Converting null literal or possible null value to non-nullable type. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/Modulizer.cs(385,13): warning CS0219: The variable 'deadBranchesAdded' is assigned but its value is never used [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/Modulizer.cs(429,20): warning CS8625: Cannot convert null literal to non-nullable reference type. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/Modulizer.cs(480,23): warning CS8625: Cannot convert null literal to non-nullable reference type. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/Modulizer.cs(21,27): warning CS8618: Non-nullable field 'moduleName' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/Modulizer.cs(22,27): warning CS8618: Non-nullable field 'entryName' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/Rebuilding/Lifter.cs(327,88): warning CS8602: Dereference of a possibly null reference. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/Rebuilding/Lifter.cs(374,80): warning CS8602: Dereference of a possibly null reference. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/Rebuilding/Lifter.cs(398,45): warning CS8625: Cannot convert null literal to non-nullable reference type. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/AstBlock.cs(41,39): warning CS8603: Possible null reference return. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/AstBlock.cs(43,64): warning CS8603: Possible null reference return. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/AstBlock.cs(49,39): warning CS8603: Possible null reference return. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/AstBlock.cs(51,32): warning CS8603: Possible null reference return. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/AstBlock.cs(57,39): warning CS8603: Possible null reference return. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.534 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ASTVMGenerator/AstCompiler.cs(14,21): warning CS8618: Non-nullable field 'CurrentBlock' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/ControlFlowFlattener.cs(40,50): warning CS8603: Possible null reference return. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/ControlFlowFlattener.cs(64,29): warning CS8602: Dereference of a possibly null reference. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/IR/Instruction.cs(35,22): warning CS8618: Non-nullable field 'Source' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/ScriptWrapper.cs(115,21): warning CS0162: Unreachable code detected [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/ControlFlowFlattener.cs(283,33): warning CS8600: Converting null literal or possible null value to non-nullable type. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/ControlFlowFlattener.cs(360,55): warning CS8604: Possible null reference argument for parameter 'cacheTableName' in 'StatementSyntax ControlFlowFlattener.BuildLazyInitMNameAssignment(string mName, int nextKey, int cacheKey, string cacheTableName, List<(string tableName, int key, int value)> pool)'. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/ControlFlowFlattener.cs(14,36): warning CS8618: Non-nullable field 'variableChecker' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/ControlFlowFlattener.cs(17,27): warning CS8618: Non-nullable field 'cffTableName' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/Security/ControlFlowFlattener.cs(18,26): warning CS8618: Non-nullable field 'cffTableValues' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/IR/Instruction.cs(11,30): warning CS0649: Field 'Instruction.Operation' is never assigned to, and will always have its default value [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Helpers/CompilerHelpers.cs(103,18): warning CS0649: Field 'Compiler.SelfLocal' is never assigned to, and will always have its default value null [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Builder.cs(41,17): warning CS0649: Field 'Builder.HasLongJumps' is never assigned to, and will always have its default value false [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Compilation/Helpers/CompilerHelpers.cs(25,16): warning CS0649: Field 'Jump.Source' is never assigned to, and will always have its default value 0 [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.535 /src/obfuscator/ironbrew3/src/Ironbrew3.Core/Obfuscator/SyntaxTree/ScriptRewriters/ScriptWrapper.cs(59,17): warning CS0414: The field 'LiteralNumberRewriter._numberIndex' is assigned but its value is never used [/src/obfuscator/ironbrew3/src/Ironbrew3.Core/Ironbrew3.Core.csproj]
+#15 4.566   Ironbrew3.Core -> /src/obfuscator/ironbrew3/src/Ironbrew3.Core/bin/Release/net9.0/Ironbrew3.Core.dll
+#15 4.838   Tungvctung.IbServer -> /src/obfuscator/server/Tungvctung.IbServer/bin/Release/net9.0/linux-x64/Tungvctung.IbServer.dll
+#15 5.300   Tungvctung.IbServer -> /out/app/
+#15 DONE 6.0s
+
+#16 [build 9/9] RUN dotnet publish "obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj"       -c Release -r linux-x64 --self-contained true -o /out/app/ib1  && cp /tmp/LuaCompiler-O.so /out/app/ib1/  && cp /usr/local/bin/darklua /out/app/ib1/darklua  && mkdir -p /out/app/Lua  && cp /tmp/luau/luau-compile /out/app/Lua/luau-compile  && chmod +x /out/app/Lua/luau-compile /out/app/ib1/darklua "/out/app/ib1/IronBrew1 CLI"
+#16 0.461   Determining projects to restore...
+#16 2.104   Restored /src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj (in 1.39 sec).
+#16 2.106   Restored /src/obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj (in 1.39 sec).
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Bytecode/Serializer.cs(544,98): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(22,22): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(24,22): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(80,66): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(80,22): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(107,33): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(170,23): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(347,38): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(360,29): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(375,29): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Chunk.cs(26,27): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Chunk.cs(27,27): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/ControlFlow/Block.cs(16,17): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/ControlFlow/Block.cs(18,17): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Constant.cs(5,23): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(109,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(110,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(111,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(114,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(115,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(116,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(119,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(125,21): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(127,27): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(129,27): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(130,21): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(131,21): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Obfuscation/Dynamic/DynamicOpcodeStructureGenerator.cs(267,22): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Objects/LuaFunction.cs(23,44): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Objects/LuaFunction.cs(23,22): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Rewriters/LuaIntegerSolver.cs(32,31): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Rewriters/SyntaxUtilities.cs(135,98): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Rewriters/NumberObfuscation.cs(126,31): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Rewriters/NumberObfuscation.cs(134,31): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Rewriters/NumberObfuscation.cs(142,31): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Rewriters/XorKeyRewriter.cs(19,31): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Obfuscation/VM/SecurityPipeline.cs(696,102): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Rewriters/StringToLocal.cs(21,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Rewriters/LuaIntegerSolver.cs(16,18): warning CS0219: The variable 'canOptimize' is assigned but its value is never used [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(196,38): warning CS0168: The variable 'e' is declared but never used [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(207,38): warning CS0168: The variable 'e' is declared but never used [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(252,38): warning CS0168: The variable 'e' is declared but never used [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(276,38): warning CS0168: The variable 'e' is declared but never used [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/IR/Instruction.cs(282,38): warning CS0168: The variable 'e' is declared but never used [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/ControlFlow/EdgeGenerator.cs(12,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/ControlFlow/BlockGenerator.cs(20,20): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Bytecode/Compiler/Binding/Binding.cs(91,42): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Obfuscation/Dynamic/DynamicOpcodeStructureGenerator.cs(76,30): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Obfuscation/Dynamic/DynamicOpcodeStructureGenerator.cs(190,30): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.110 /src/obfuscator/ironbrew1/IronBrew1/Obfuscation/VM/Generator.cs(130,24): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/src/obfuscator/ironbrew1/IronBrew1/IronBrew1.csproj]
+#16 4.139   IronBrew1 -> /src/obfuscator/ironbrew1/IronBrew1/bin/Release/net8.0/IronBrew1.dll
+#16 4.668   IronBrew1 CLI -> /src/obfuscator/ironbrew1/IronBrew1 CLI/bin/Release/net8.0/linux-x64/IronBrew1 CLI.dll
+#16 5.123   IronBrew1 CLI -> /out/app/ib1/
+#16 DONE 6.1s
+
+#17 [stage-1 3/3] COPY --from=build /out/app /app
+#17 DONE 1.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 4.2s done
+#18 exporting manifest sha256:eb76ce04e65b370ebcfa2910948b65a0d53c08ac2d58a5b21469eebc29c138a4 done
+#18 exporting config sha256:86933ff1d1f8b0ac092787df7c50cbe2ffbe53edecacee6af9d4d20f10268310 done
+#18 exporting attestation manifest sha256:94798f1aab99fa25e8720ffda5f7e10f55c6e45aa18de18532d10b37bcb62fa5 done
+#18 exporting manifest list sha256:6ca5b61c4e4bf2583731fc5926d468d25b150fbaf4de7d6bccbc43a6a6860ba5 done
+#18 naming to docker.io/library/tungvctung-ib-server:test done
+#18 unpacking to docker.io/library/tungvctung-ib-server:test
+#18 unpacking to docker.io/library/tungvctung-ib-server:test 0.6s done
+#18 DONE 4.8s
