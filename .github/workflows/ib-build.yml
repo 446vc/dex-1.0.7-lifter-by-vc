@@ -113,10 +113,12 @@ jobs:
           echo "IB1_DIAG ls-done cli_exit=$CLI_EXIT"
           if [ ! -s out.lua ]; then echo "::warning::NO out.lua produced - cli_exit=$CLI_EXIT"; ls -la temp 2>/dev/null || echo "no temp dir either"; else echo "out.lua size: $(wc -c < out.lua) bytes, $(wc -l < out.lua) lines"; head -n 3 out.lua || true; cp out.lua "$SMOKE/ib1-out-backup.lua" || true; od -c out.lua | head -15 || true; fi
           echo "::error::IB1_DIAG_MIDPATH cli=$CLI_EXIT"
-          lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt" || echo "expected run failed"
+          lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt" 2> "$SMOKE/ib1-expected-error.txt" || echo "expected run failed"
           lua51 out.lua > "$SMOKE/actual-ib1.txt" 2> "$SMOKE/ib1-exec-error.txt" || echo "IB1 output failed to execute - see error file"
           cat "$SMOKE/ib1-exec-error.txt"
-          diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt" || echo "IB1 OUTPUT DIFF ABOVE"
+          echo "EXPECTED_HEAD:"; head -5 "$SMOKE/expected51.txt"
+          echo "ACTUAL_HEAD:"; head -5 "$SMOKE/actual-ib1.txt"
+          if diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt"; then echo "IB1 OUTPUT MATCHES"; else echo "IB1 DIFF FOUND (above)"; fi
           echo "IB1 SMOKE PASS (soft)"
           echo "::error::IB1_DIAG_END cli_exit=$CLI_EXIT"
 
