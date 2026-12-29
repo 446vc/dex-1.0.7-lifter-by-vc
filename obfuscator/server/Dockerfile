@@ -4,7 +4,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 RUN apt-get update \
- && apt-get install -y --no-install-recommends gcc make wget unzip ca-certificates \
+ && apt-get install -y --no-install-recommends gcc libc6-dev make wget unzip ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
 # Lua 5.1.5 built as LuaCompiler-O.so - the native library IronBrew1 P/Invokes.
