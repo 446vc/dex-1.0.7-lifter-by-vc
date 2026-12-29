@@ -120,7 +120,16 @@ namespace IronBrew1.Bytecode
         public Instruction DecodeInstruction(Chunk chunk, int index)
         {
             int code = ReadInt32();
-            Instruction i = new Instruction(chunk, (Opcode)(code & 0x3F));
+
+            // The upstream LuaCompiler-O is a patched Lua 5.1 whose opcode
+            // numbering inserts the bit-op opcodes (BOR..INTDIV) after POW,
+            // shifting every later opcode by 7. A stock Lua 5.1.5 build
+            // (what our server compiles) uses standard numbering, so map
+            // raw opcodes >= OP_UNM (18) to IB1's internal numbering.
+            int rawOpcode = code & 0x3F;
+            int mappedOpcode = rawOpcode >= 18 ? rawOpcode + 7 : rawOpcode;
+
+            Instruction i = new Instruction(chunk, (Opcode)mappedOpcode);
 
             i.Data = code;
 
