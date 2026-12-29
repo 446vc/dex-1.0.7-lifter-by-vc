@@ -1,0 +1,24 @@
+# Fly.io deploy for the tungvctung IB server (real IronBrew3 + IronBrew1).
+# From the repo root, after `fly auth login`:
+#   fly launch --no-deploy --name tungvctung-ib-XXXX   (or edit `app` below)
+#   fly deploy
+app = "tungvctung-ib"
+primary_region = "iad"
+
+[build]
+  dockerfile = "obfuscator/server/Dockerfile"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 8080
+  [services.concurrency]
+    type = "connections"
+    hard_limit = 25
+    soft_limit = 20
+  [[services.ports]]
+    force_https = true
+    handlers = ["http"]
+    port = 80
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443

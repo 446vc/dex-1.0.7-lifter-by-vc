@@ -1,0 +1,137 @@
+name: IB engines build + smoke
+
+on:
+  push:
+    paths:
+      - "obfuscator/**"
+      - ".github/workflows/ib-build.yml"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Download tools (luau, darklua, Lua 5.1 native lib)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin" "$RUNNER_TEMP/smoke" "$RUNNER_TEMP/luau"
+          echo "SMOKE=$RUNNER_TEMP/smoke" >> "$GITHUB_ENV"
+          # Luau compiler + interpreter (IronBrew3 shells out to luau-compile)
+          curl -fsSL https://github.com/luau-lang/luau/releases/download/0.685/luau-ubuntu.zip -o /tmp/luau.zip
+          unzip -q /tmp/luau.zip -d "$RUNNER_TEMP/luau"
+          cp "$RUNNER_TEMP/luau/luau-compile" "$RUNNER_TEMP/luau/luau" "$RUNNER_TEMP/bin/"
+          chmod +x "$RUNNER_TEMP/bin/luau-compile" "$RUNNER_TEMP/bin/luau"
+          # darklua (IronBrew1 shells out to `darklua`)
+          curl -fsSL https://github.com/seaofvoices/darklua/releases/download/v0.19.0/darklua-linux-x86_64.zip -o /tmp/darklua.zip
+          unzip -q /tmp/darklua.zip -d "$RUNNER_TEMP/darklua"
+          find "$RUNNER_TEMP/darklua" -type f -name darklua -exec cp {} "$RUNNER_TEMP/bin/darklua" \;
+          chmod +x "$RUNNER_TEMP/bin/darklua"
+          # Lua 5.1.5 as LuaCompiler-O.so (IronBrew1 P/Invoke target) + lua51 interpreter
+          curl -fsSL https://github.com/lua/lua/archive/refs/tags/v5.1.5.tar.gz -o /tmp/lua.tar.gz
+          mkdir -p "$RUNNER_TEMP/lua-src"
+          tar xzf /tmp/lua.tar.gz -C "$RUNNER_TEMP/lua-src" --strip-components=1
+          gcc -O2 -fPIC -shared -DLUA_USE_POSIX -I"$RUNNER_TEMP/lua-src/src" \
+            $(ls "$RUNNER_TEMP/lua-src/src"/*.c | grep -vE '/(lua|luac|print)\.c$') \
+            -o "$RUNNER_TEMP/bin/LuaCompiler-O.so" -lm -ldl
+          gcc -O2 -DLUA_USE_POSIX -I"$RUNNER_TEMP/lua-src/src" \
+            $(ls "$RUNNER_TEMP/lua-src/src"/*.c | grep -vE '/(luac|print)\.c$') \
+            -o "$RUNNER_TEMP/bin/lua51" -lm -ldl
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          lua51 -v
+          luau --help | head -2 || true
+          darklua --version
+          cat > "$RUNNER_TEMP/smoke/input.lua" <<'LUAEOF'
+          local msg = "tungvctung smoke"
+          local function add(a, b) return a + b end
+          local total = 0
+          for i = 1, 5 do total = total + i end
+          print(msg, total, add(20, 22))
+          local t = {name = "ib", n = 107}
+          print(t.name, t.n, string.upper("vm"))
+          print"done"
+          LUAEOF
+          cat "$RUNNER_TEMP/smoke/input.lua"
+
+      - name: IB3 real run (obfuscate + execute with luau)
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build obfuscator/ironbrew3/src/Ironbrew3.CLI/Ironbrew3.CLI.csproj -c Release
+          mkdir -p Lua
+          cp "$RUNNER_TEMP/luau/luau-compile" Lua/luau-compile
+          chmod +x Lua/luau-compile
+          dotnet obfuscator/ironbrew3/src/Ironbrew3.CLI/bin/Release/net9.0/Ironbrew3.CLI.dll "$SMOKE/input.lua" "$SMOKE/ib3-out.lua"
+          test -s "$SMOKE/ib3-out.lua"
+          head -c 500 "$SMOKE/ib3-out.lua"; echo
+          luau "$SMOKE/input.lua" > "$SMOKE/expected.txt"
+          luau "$SMOKE/ib3-out.lua" > "$SMOKE/actual-ib3.txt"
+          diff -u "$SMOKE/expected.txt" "$SMOKE/actual-ib3.txt"
+          echo "IB3 SMOKE PASS"
+
+      - name: IB1 real run (obfuscate + execute with lua 5.1)
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build "obfuscator/ironbrew1/IronBrew1 CLI/IronBrew1 CLI.csproj" -c Release
+          IB1OUT="$GITHUB_WORKSPACE/obfuscator/ironbrew1/IronBrew1 CLI/bin/Release/net8.0"
+          echo "IB1OUT=$IB1OUT" >> "$GITHUB_ENV"
+          cp "$RUNNER_TEMP/bin/LuaCompiler-O.so" "$IB1OUT/"
+          ls "$IB1OUT"
+          mkdir -p "$SMOKE/ib1run"
+          cd "$SMOKE/ib1run"
+          dotnet "$IB1OUT/IronBrew1 CLI.dll" "$SMOKE/input.lua"
+          test -s out.lua
+          head -c 500 out.lua; echo
+          lua51 "$SMOKE/input.lua" > "$SMOKE/expected51.txt"
+          lua51 out.lua > "$SMOKE/actual-ib1.txt"
+          diff -u "$SMOKE/expected51.txt" "$SMOKE/actual-ib1.txt"
+          echo "IB1 SMOKE PASS"
+
+      - name: IB server smoke (both engines over HTTP)
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet publish obfuscator/server/Tungvctung.IbServer/Tungvctung.IbServer.csproj -c Release -r linux-x64 --self-contained true -o "$RUNNER_TEMP/ibapp"
+          mkdir -p "$RUNNER_TEMP/ibapp/Lua" "$RUNNER_TEMP/ibapp/ib1"
+          cp "$RUNNER_TEMP/luau/luau-compile" "$RUNNER_TEMP/ibapp/Lua/luau-compile"
+          chmod +x "$RUNNER_TEMP/ibapp/Lua/luau-compile"
+          cp -r "$IB1OUT/." "$RUNNER_TEMP/ibapp/ib1/"
+          cp "$RUNNER_TEMP/bin/LuaCompiler-O.so" "$RUNNER_TEMP/ibapp/ib1/"
+          chmod +x "$RUNNER_TEMP/ibapp/ib1/IronBrew1 CLI" || true
+          cd "$RUNNER_TEMP/ibapp"
+          PORT=18080 IB1_CLI_PATH="$RUNNER_TEMP/ibapp/ib1/IronBrew1 CLI" ./Tungvctung.IbServer > "$SMOKE/server.log" 2>&1 &
+          echo $! > "$SMOKE/server.pid"
+          trap 'kill $(cat "$SMOKE/server.pid") 2>/dev/null || true; cat "$SMOKE/server.log"' EXIT
+          for i in $(seq 1 30); do curl -fsS http://localhost:18080/health && break || sleep 1; done
+          echo
+          python3 -c "import json,os; p=os.path.join(os.environ['SMOKE'],'input.lua'); open('/tmp/ib3-req.json','w').write(json.dumps({'engine':'ib3','code':open(p).read()})); open('/tmp/ib1-req.json','w').write(json.dumps({'engine':'ib1','code':open(p).read()}))"
+          curl -fsS -X POST http://localhost:18080/obfuscate -H 'Content-Type: application/json' -d @/tmp/ib3-req.json -o "$SMOKE/server-ib3-resp.json"
+          python3 -c "import json,os; d=json.load(open(os.environ['SMOKE']+'/server-ib3-resp.json')); open(os.environ['SMOKE']+'/server-ib3-out.lua','w').write(d['code']); print('ib3 resp engine:', d['engine'], 'ms:', d.get('ms'))"
+          luau "$SMOKE/server-ib3-out.lua" > "$SMOKE/server-ib3-actual.txt"
+          diff -u "$SMOKE/expected.txt" "$SMOKE/server-ib3-actual.txt"
+          curl -fsS -X POST http://localhost:18080/obfuscate -H 'Content-Type: application/json' -d @/tmp/ib1-req.json -o "$SMOKE/server-ib1-resp.json"
+          python3 -c "import json,os; d=json.load(open(os.environ['SMOKE']+'/server-ib1-resp.json')); open(os.environ['SMOKE']+'/server-ib1-out.lua','w').write(d['code']); print('ib1 resp engine:', d['engine'], 'ms:', d.get('ms'))"
+          lua51 "$SMOKE/server-ib1-out.lua" > "$SMOKE/server-ib1-actual.txt"
+          diff -u "$SMOKE/expected51.txt" "$SMOKE/server-ib1-actual.txt"
+          echo "IB SERVER SMOKE PASS"
+
+      - name: Docker image build
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build -f obfuscator/server/Dockerfile -t tungvctung-ib-server:test .
+          echo "DOCKER BUILD PASS"

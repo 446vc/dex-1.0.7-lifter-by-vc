@@ -1,47 +1,71 @@
 # tungvctung obfuscator
 
-The website is the main product now: paste a script on `/obfuscator`, it is
-obfuscated on the server, and you get a hosted loadstring:
+The website is the main product: paste a script on `/obfuscator`, pick an
+engine, and run it with a hosted loadstring:
 
 ```lua
 loadstring(game:HttpGet("https://tungvctung.vercel.app/s/<id>?k=<fetchToken>"))()
 ```
 
-## Engines in this folder
+## Engines
 
-- `ironbrew1/` - IronBrew1 (.NET 8, C#), source-only copy of the zip the
-  owner uploaded to the GitHub repo (`Ironbrew 1 (1).zip`, main commit
-  `32eca4b`). Binaries, `obj/`, `bin/` and macOS junk were dropped. No
-  LICENSE file was included in that zip, so rights stay with the original
-  authors - see `NOTICE.md`. Changes made here: default watermark and CLI
-  usage text now say tungvctung. Everything else is untouched.
-- `ironbrew3/` - Ironbrew3 (.NET 9, C#) from
-  https://github.com/Herrtt/ironbrew3. Its LICENSE is kept in that folder
-  and still applies: free use only, no commercial use, keep the license
-  and copyright notices. Changes made here: watermark strings now say
-  tungvctung. Everything else is untouched.
+- **IB3 VM (full, default)** - the real IronBrew3 (.NET 9) from
+  https://github.com/Herrtt/ironbrew3. Compiles your script to Luau
+  bytecode, rebuilds it, and generates a per-script Lua VM with custom
+  polymorphic opcodes, encrypted constants and dead virtuals. Its LICENSE
+  (in `ironbrew3/LICENSE`) still applies: free use, no commercial use,
+  keep license/copyright notices.
+- **IB1 VM (full)** - the real IronBrew1 (.NET 8) from the zip uploaded to
+  this repo (`Ironbrew 1 (1).zip`, main commit `32eca4b`), source-only in
+  `ironbrew1/` (no LICENSE was in that zip - see `ironbrew1/NOTICE.md`).
+  Custom bytecode VM via darklua preprocessing + a Lua 5.1 compiler
+  library (`LuaCompiler-O`), which the server build compiles from the
+  official Lua 5.1.5 source.
+- **Web lite** - the small JS engine in `src/lib/obfuscate.js` (rolling
+  string encryption, number encoding, scope-aware renaming). Fallback
+  only, for when the IB server is not deployed. It is NOT the same
+  protection as the VM engines.
 
-Both upstream engines are desktop .NET programs (IronBrew1 also shells out
-to `darklua` and a native Lua compiler library; Ironbrew3 needs .NET 9,
-Luau binaries and Loretta). Vercel functions run Node only, so neither can
-run on the website server. They are kept here for local/desktop use and as
-the reference the web engine is based on.
+Both upstream engines are desktop .NET programs, and Vercel functions run
+Node only - so IB3/IB1 run in their own tiny server (`server/`, see its
+README) and the website calls it over HTTP. `IB_SERVICE_URL` on the
+Vercel project points at that server. Until it is set, IB3/IB1 selections
+fail with a clear "not deployed yet" message and Web lite still works.
 
-## Web engine (what the site actually runs)
+Changes made to the vendored engines (everything else untouched):
 
-`src/lib/obfuscate.js` runs in the browser and on the server - same code,
-one engine. Protections ported/improved from both IronBrew versions:
+- watermarks / CLI usage now say tungvctung
+- IB3: removed the unused Bogus and Discord.Net package references
+  (declared in the csprojs, never called in code - the server build does
+  not need them)
 
-- per-script string encryption: rolling key + step, generated decoder
-  (`DECODESTRINGS` / constant encryption style), plain strings never appear
-- integer encoding (number obfuscation rewriters)
-- scope-aware local renaming with junk names (naming strategies), globals
-  and table fields left alone, shadowing handled per scope
-- comments stripped, tungvctung watermark
-- Luau-only syntax falls back to token mode (strings/numbers/comments)
-  instead of failing
+## Deploy the IB server (one time, free)
 
-## Loadstring server protections (`api/`)
+Build context is the repo root; the Dockerfile is
+`obfuscator/server/Dockerfile`. It bundles: IB3 server (self-contained
+.NET 9), IB1 CLI (self-contained .NET 8), `luau-compile` 0.685 for IB3,
+`darklua` for IB1, and `LuaCompiler-O.so` built from Lua 5.1.5 for IB1.
+
+- **Render (easiest):** dashboard -> New -> Web Service -> connect this
+  repo -> Runtime: Docker, Dockerfile path
+  `obfuscator/server/Dockerfile` -> Create. (After this branch merges to
+  `main`, the `render.yaml` blueprint at the repo root does the same.)
+- **Fly.io:** from the repo root after `fly auth login`:
+  `fly launch --no-deploy` then `fly deploy` (uses `fly.toml`).
+- **Railway:** New Project -> Deploy from GitHub repo -> this repo/branch
+  -> Settings: Dockerfile path `obfuscator/server/Dockerfile`.
+- **Local / any VPS:**
+  `docker build -f obfuscator/server/Dockerfile -t tungvctung-ib .`
+  then `docker run -p 8080:8080 tungvctung-ib`.
+
+After deploy, set `IB_SERVICE_URL=https://<your-ib-server-url>` on the
+Vercel project `vcthings` (Settings -> Environment Variables) and
+redeploy. `GET /health` on the IB server reports which engines are live.
+CI (`.github/workflows/ib-build.yml`) builds everything, obfuscates a
+test script with both engines, and runs the outputs in luau/lua5.1 to
+prove they still behave the same.
+
+## Loadstring server protections (`api/` on the website)
 
 - unguessable 16-char id + separate fetch key (`?k=`) in every loadstring
 - one-time links (default): the server deletes the script right after the
@@ -55,7 +79,7 @@ one engine. Protections ported/improved from both IronBrew versions:
   the owner's manage secret returned once at creation
 - creation rate limit per IP (best effort, per server instance)
 
-## Storage
+## Storage for hosted loadstrings
 
 `api/_lib/store.js` uses Vercel KV / Upstash Redis REST when
 `KV_REST_API_URL` + `KV_REST_API_TOKEN` (or the `UPSTASH_REDIS_REST_*`

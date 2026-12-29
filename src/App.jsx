@@ -204,7 +204,7 @@ function ObfuscatorPage() {
   const [error, setError] = useState('');
   const [stats, setStats] = useState(null);
   const [result, setResult] = useState(null);
-  const [options, setOptions] = useState({ strings: true, numbers: true, rename: true, host: true, oneTime: true, expire: '0' });
+  const [options, setOptions] = useState({ strings: true, numbers: true, rename: true, host: true, oneTime: true, expire: '0', engine: 'ib3' });
   const [copiedOut, setCopiedOut] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -233,21 +233,26 @@ function ObfuscatorPage() {
     if (status === 'working') return;
     if (!input.trim()) { setStatus('error'); setError('Paste a script or open a file first.'); return; }
     const current = ++operation.current;
+    const useIb = options.engine !== 'lite';
     setStatus('working'); setError(''); setResult(null); setCopiedOut(false); setCopiedLink(false);
     setMessage(options.host ? 'Obfuscating on the server…' : 'Obfuscating…');
+    let localDone = false;
     try {
-      const { obfuscateLua } = await import('./lib/obfuscate.js');
       const engineOptions = { encryptStrings: options.strings, encodeNumbers: options.numbers, renameLocals: options.rename };
-      const localResult = obfuscateLua(input, engineOptions);
-      if (current !== operation.current) return;
-      setOutput(localResult.code); setStats(localResult.stats);
+      if (!useIb) {
+        const { obfuscateLua } = await import('./lib/obfuscate.js');
+        const localResult = obfuscateLua(input, engineOptions);
+        if (current !== operation.current) return;
+        setOutput(localResult.code); setStats({ ...localResult.stats, engine: 'lite' }); localDone = true;
+      }
       if (options.host) {
+        setMessage(useIb ? `Running ${options.engine.toUpperCase()} on the server…` : 'Obfuscating on the server…');
         const response = await fetch('/api/obfuscate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             code: input,
-            options: { ...engineOptions, oneTime: options.oneTime, expireHours: Number(options.expire) || 0 },
+            options: { ...engineOptions, engine: options.engine, oneTime: options.oneTime, expireHours: Number(options.expire) || 0 },
           }),
         });
         const data = await response.json().catch(() => ({}));
@@ -263,11 +268,11 @@ function ObfuscatorPage() {
       }
     } catch (hostError) {
       if (current !== operation.current) return;
-      if (output || options.host) {
-        setStatus('error');
+      setStatus('error');
+      if (localDone) {
         setError(`Obfuscated, but hosting failed - ${hostError.message} Download the output instead.`);
       } else {
-        setStatus('error'); setError(hostError.message);
+        setError(hostError.message);
       }
     }
   }
@@ -380,7 +385,14 @@ function ObfuscatorPage() {
 
       <div className="workspace-bottom">
         <div className="run-options wrap">
-          {optionRow.map(([key, label]) => <button key={key} className="option-toggle" onClick={() => toggle(key)} aria-pressed={options[key]} disabled={key === 'oneTime' && !options.host}><span className={`checkbox ${options[key] ? 'checked' : ''}`}>{options[key] && <Check size={11} aria-hidden="true"/>}</span> {label}</button>)}
+          {optionRow.map(([key, label]) => <button key={key} className="option-toggle" onClick={() => toggle(key)} aria-pressed={options[key]} disabled={(key === 'oneTime' && !options.host) || (key === 'host' && options.engine !== 'lite') || (options.engine !== 'lite' && (key === 'strings' || key === 'numbers' || key === 'rename'))}><span className={`checkbox ${options[key] ? 'checked' : ''}`}>{options[key] && <Check size={11} aria-hidden="true"/>}</span> {label}</button>)}
+          <label className="obf-expire">Engine
+            <select className="obf-select" value={options.engine} onChange={event => { const engine = event.target.value; setOptions(prev => ({ ...prev, engine, host: engine === 'lite' ? prev.host : true })); setResult(null); }} aria-label="Obfuscation engine">
+              <option value="ib3">IB3 VM (full)</option>
+              <option value="ib1">IB1 VM (full)</option>
+              <option value="lite">Web lite</option>
+            </select>
+          </label>
           <label className="obf-expire">Link expires
             <select className="obf-select" value={options.expire} disabled={!options.host} onChange={event => { setOptions(prev => ({ ...prev, expire: event.target.value })); setResult(null); }} aria-label="Link expiry">
               <option value="0">Never</option>
@@ -407,7 +419,8 @@ function ObfuscatorPage() {
         </div>
         {result.oneTime && <p className="loadstring-note">One-time link - it deletes itself on the server after the first run. Wrong tries and blocked fetchers do not use it up.</p>}
         {!result.persistent && <p className="loadstring-note warn">Heads up - server storage is not connected yet, so links can die if the server restarts. Download the output as a backup.</p>}
-        {stats && <p className="loadstring-note">{stats.strings} strings encrypted · {stats.numbers} numbers encoded · {stats.renamed} locals renamed{stats.mode === 'token' && options.rename ? ' (locals left alone - Luau syntax)' : ''}</p>}
+        {stats && stats.engine && stats.engine !== 'lite' && <p className="loadstring-note">{stats.engine.toUpperCase()} VM obfuscation · {size(stats.bytesIn || 0)} in - {size(stats.bytesOut || 0)} out. Custom bytecode VM, not the web lite engine.</p>}
+        {stats && (!stats.engine || stats.engine === 'lite') && <p className="loadstring-note">{stats.strings} strings encrypted · {stats.numbers} numbers encoded · {stats.renamed} locals renamed{stats.mode === 'token' && options.rename ? ' (locals left alone - Luau syntax)' : ''}</p>}
       </div>}
     </section>
   </>;

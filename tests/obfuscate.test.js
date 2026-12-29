@@ -79,7 +79,7 @@ test('Luau-only syntax falls back to token mode', () => {
 const goodHeaders = { 'user-agent': 'Roblox/WinInet' };
 
 test('one-time loadstring burns after the first good fetch only', async () => {
-  const created = await createScript({ code: 'print("burn-after-reading")' });
+  const created = await createScript({ code: 'print("burn-after-reading")', options: { engine: 'lite' } });
   assert.ok(created.id && created.fetchToken && created.manageSecret);
   assert.equal((await fetchScript(created.id, { token: 'wrong', headers: goodHeaders })).status, 'forbidden');
   assert.equal((await fetchScript(created.id, { token: created.fetchToken, headers: { 'user-agent': 'curl/8.0' } })).status, 'blocked');
@@ -91,19 +91,57 @@ test('one-time loadstring burns after the first good fetch only', async () => {
 });
 
 test('reusable loadstring, manage secret and delete', async () => {
-  const created = await createScript({ code: 'print("keep-me")', options: { oneTime: false } });
+  const created = await createScript({ code: 'print("keep-me")', options: { oneTime: false, engine: 'lite' } });
   assert.equal((await fetchScript(created.id, { token: created.fetchToken, headers: goodHeaders })).status, 'ok');
   assert.equal((await fetchScript(created.id, { token: created.fetchToken, headers: goodHeaders })).status, 'ok');
   assert.equal((await getMeta(created.id, 'bad')).status, 'forbidden');
   assert.equal((await getMeta(created.id, created.manageSecret)).status, 'ok');
-  assert.equal((await updateScript({ id: created.id, secret: created.manageSecret, code: 'print("v2")', options: { oneTime: false } })).status, 'ok');
+  assert.equal((await updateScript({ id: created.id, secret: created.manageSecret, code: 'print("v2")', options: { oneTime: false, engine: 'lite' } })).status, 'ok');
   assert.equal((await deleteScript(created.id, 'bad')).status, 'forbidden');
   assert.equal((await deleteScript(created.id, created.manageSecret)).status, 'ok');
   assert.equal((await fetchScript(created.id, { token: created.fetchToken, headers: goodHeaders })).status, 'notfound');
 });
 
+test('IB engines require the IB service, and use it when configured', async () => {
+  const prevUrl = process.env.IB_SERVICE_URL;
+  const prevFetch = globalThis.fetch;
+  try {
+    delete process.env.IB_SERVICE_URL;
+    await assert.rejects(
+      createScript({ code: 'print(1)', options: { engine: 'ib3' } }),
+      /not deployed yet/,
+    );
+
+    process.env.IB_SERVICE_URL = 'http://ib.invalid/';
+    const calls = [];
+    globalThis.fetch = async (url, init) => {
+      calls.push({ url, body: JSON.parse(init.body) });
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ ok: true, engine: calls[0].body.engine, code: '-- fake ib3 vm output\nprint(1)', ms: 12 }),
+      };
+    };
+    const created = await createScript({ code: 'print("real-ib-input")', options: { engine: 'ib3', oneTime: false } });
+    assert.equal(created.engine, 'ib3');
+    assert.match(created.code, /fake ib3 vm output/);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, 'http://ib.invalid/obfuscate');
+    assert.equal(calls[0].body.engine, 'ib3');
+    assert.equal(calls[0].body.code, 'print("real-ib-input")');
+    const fetched = await fetchScript(created.id, { token: created.fetchToken, headers: goodHeaders });
+    assert.equal(fetched.status, 'ok');
+    assert.match(fetched.code, /fake ib3 vm output/);
+    await deleteScript(created.id, created.manageSecret);
+  } finally {
+    if (prevUrl === undefined) delete process.env.IB_SERVICE_URL;
+    else process.env.IB_SERVICE_URL = prevUrl;
+    globalThis.fetch = prevFetch;
+  }
+});
+
 test('hosted code never contains the plaintext and expiry is stored', async () => {
-  const created = await createScript({ code: 'print("expiry-check")', options: { expireHours: 24 } });
+  const created = await createScript({ code: 'print("expiry-check")', options: { expireHours: 24, engine: 'lite' } });
   assert.ok(created.expiresAt > Date.now());
   assert.ok(!created.code.includes('expiry-check'));
   await deleteScript(created.id, created.manageSecret);

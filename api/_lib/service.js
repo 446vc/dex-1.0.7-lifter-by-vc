@@ -30,16 +30,66 @@ function fail(message, statusCode = 400) {
   throw err;
 }
 
-function obfuscateForHost(code, options) {
+// Engines: 'ib3' and 'ib1' run the real IronBrew engines on the IB
+// service (obfuscator/server, .NET - Vercel functions cannot run .NET).
+// 'lite' is the built-in JS engine (strings/numbers/renames), kept as a
+// fallback. IB_SERVICE_URL points at the deployed IB server.
+export function ibServiceUrl() {
+  return (process.env.IB_SERVICE_URL || process.env.TUNGVCTUNG_IB_URL || '').replace(/\/+$/, '');
+}
+
+export function normalizeEngine(options) {
+  const engine = options && options.engine;
+  return engine === 'ib1' || engine === 'lite' ? engine : 'ib3';
+}
+
+async function obfuscateViaIB(engine, code) {
+  const base = ibServiceUrl();
+  if (!base) {
+    fail(`${engine.toUpperCase()} engine service is not deployed yet. Deploy obfuscator/server (see obfuscator/README.md) and set IB_SERVICE_URL, or switch the engine to Web lite.`, 503);
+  }
+  let response;
+  try {
+    response = await fetch(`${base}/obfuscate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ engine, code }),
+      signal: AbortSignal.timeout(120000),
+    });
+  } catch {
+    fail(`${engine.toUpperCase()} engine service is unreachable right now. Try again in a minute, or use Web lite.`, 502);
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || typeof data.code !== 'string' || !data.code) {
+    const detail = data.error || `IB service failed (${response.status})`;
+    fail(`${engine.toUpperCase()}: ${detail}`, response.status === 400 ? 400 : 502);
+  }
+  return {
+    code: data.code,
+    stats: {
+      engine,
+      mode: engine,
+      strings: 0,
+      numbers: 0,
+      renamed: 0,
+      bytesIn: Buffer.byteLength(code, 'utf8'),
+      bytesOut: Buffer.byteLength(data.code, 'utf8'),
+    },
+  };
+}
+
+async function obfuscateForHost(code, options) {
   if (typeof code !== 'string' || !code.trim()) fail('Paste a script first.');
   if (code.length > MAX_CODE_CHARS) fail('That script is too large to host. Keep it under 200,000 characters.');
+  const engine = normalizeEngine(options);
+  if (engine !== 'lite') return obfuscateViaIB(engine, code);
   const result = obfuscateLua(code, {
     encryptStrings: options.encryptStrings !== false,
     encodeNumbers: options.encodeNumbers !== false,
     renameLocals: options.renameLocals !== false,
     seed: randomInt(0x7fffffff),
   });
-  return result;
+  return { code: result.code, stats: { ...result.stats, engine: 'lite' } };
 }
 
 function expiryFrom(options, now) {
@@ -63,6 +113,10 @@ export function health() {
     ok: true,
     name: 'tungvctung',
     engine: 'tungvctung-js-1',
+    ibService: {
+      configured: Boolean(ibServiceUrl()),
+      engines: ['ib3', 'ib1'],
+    },
     storage: persistent ? 'kv' : 'memory',
     persistent,
     loadstring: 'GET /s/:id?k=:fetchToken',
@@ -72,7 +126,7 @@ export function health() {
 export async function createScript(input = {}) {
   const code = input.code;
   const options = input.options && typeof input.options === 'object' ? input.options : {};
-  const { code: obfuscated, stats } = obfuscateForHost(code, options);
+  const { code: obfuscated, stats } = await obfuscateForHost(code, options);
   const now = Date.now();
   const id = randomToken(16);
   const record = {
@@ -96,6 +150,7 @@ export async function createScript(input = {}) {
     oneTime: record.oneTime,
     expiresAt: record.expiresAt,
     persistent,
+    engine: stats.engine,
     stats,
     code: record.code,
   };
@@ -144,7 +199,7 @@ export async function updateScript(input = {}) {
   if (!record) return { status: 'notfound' };
   if (!secretMatches(record, input.secret)) return { status: 'forbidden' };
   const options = input.options && typeof input.options === 'object' ? input.options : {};
-  const { code: obfuscated, stats } = obfuscateForHost(input.code, options);
+  const { code: obfuscated, stats } = await obfuscateForHost(input.code, options);
   record.code = `-- tungvctung loadstring ${record.id}\n${obfuscated}`;
   record.hits = 0;
   record.inputBytes = stats.bytesIn;
